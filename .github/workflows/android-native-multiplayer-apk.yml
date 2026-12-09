@@ -75,7 +75,7 @@ jobs:
         working-directory: android/app
         run: |
           ./gradlew --no-daemon \
-            -PnxApp=fix \
+            -PnxApp=peanuts \
             -PnxLabel="Peanuts Native Diablo III Multiplayer" \
             -PnxGames=01001B300B9BE000 \
             -PnxGenericHost=true \
@@ -83,17 +83,18 @@ jobs:
             -PnxPackStage="$RUNNER_TEMP/nxpack/stage" \
             assembleDebug
 
-      - name: Verify APK contains the real pack engine
+      - name: Verify APK contains the real pack engine and firmware importer
         run: |
           set -e
           apk=$(find android/app/build/outputs/apk/debug -maxdepth 1 -name '*.apk' -print -quit)
           test -n "$apk"
           unzip -l "$apk" > "$RUNNER_TEMP/apk-contents.txt"
-          for f in libpython3.14.so libnxpack.so libzbicdec.so libdmsh_xlate.so libSPIRV-Tools-shared.so; do
+          for f in libpython3.14.so libnxpack.so libzbicdec.so libdmsh_xlate.so libSPIRV-Tools-shared.so libnximport.so; do
             grep -q "$f" "$RUNNER_TEMP/apk-contents.txt" || { echo "APK is missing $f"; exit 1; }
           done
           grep -q 'assets/pack/python.zip' "$RUNNER_TEMP/apk-contents.txt"
           grep -q 'assets/pack/tools.zip' "$RUNNER_TEMP/apk-contents.txt"
+          grep -q 'dev/peanuts/importer/Native.class' "$RUNNER_TEMP/apk-contents.txt"
           echo "Verified APK: $apk"
           ls -lh "$apk"
 
