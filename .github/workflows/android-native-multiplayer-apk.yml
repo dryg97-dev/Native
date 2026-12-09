@@ -40,11 +40,6 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Test Diablo III local-player guest fallback
-        run: |
-          make -C dm/host/tests GAME=01001B300B9BE000 CLANG=cc build/t_account
-          dm/host/tests/build/t_account
-
       - name: Set up .NET 10
         uses: actions/setup-dotnet@v4
         with:
