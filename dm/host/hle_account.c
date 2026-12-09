@@ -107,7 +107,18 @@ HLE_FORCE_BIG("_ZN2nn7account16ShowUserSelectorEPNS0_3UidERKNS0_21UserSelectionS
         for (int j = 0; settings && j < 8; j++) if ((inv[j].v[0] | inv[j].v[1]) && uid_eq(&inv[j], &g_users[k].uid)) offered[k] = 0;
         if (offered[k]) { nof++; last = k; }
     }
-    if (!nof) { LOG("account: user selector: every user is on the game's list of users not to offer: cancelled"); return RES_ACC_CANCELLED; }
+    if (!nof) {
+        // Diablo III asks for a second local profile with showSkipButton set. When its only user is already
+        // signed in by player 1, the console's Skip choice signs player 2 in as a guest (InvalidUid).
+        // Returning CANCELLED here makes the applet blink closed and silently rejects the join.
+        if (settings && s[0x80]) {
+            *out = (Uid){{0, 0}};
+            LOG("account: user selector: Skip (guest; no eligible users)");
+            return RES_OK;
+        }
+        LOG("account: user selector: every user is on the game's list of users not to offer: cancelled");
+        return RES_ACC_CANCELLED;
+    }
     int pick;
     if (g_nusers == 1 || (nof == 1 && settings && s[0x80])) pick = last;   // one user (as before), or one to offer with skipping allowed
     else {
