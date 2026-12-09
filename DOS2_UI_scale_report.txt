@@ -1,0 +1,4408 @@
+﻿
+========== hotBar_p.swf : SUMMARY ==========
+hotBar_p.swf                 stage 1948x1000 layout="fixed" uiScaling=1 isDragging=false
+    registerAnchorId   "bottomBar"  <- hotBar_fla.bottombar_1::onInit
+    setAnchor          "bottom", "screen", "bottom"  <- hotBar_fla.bottombar_1::onInit
+
+========== hotBar_p.swf : BYTECODE ==========
+hotBar_p.swf: stage 1948x1000, 60 fps, 1 frames, SWF 12, document class hotBar_fla.MainTimeline
+
+== hotBar_fla.MainTimeline::dmInitOrig   (3 statements, 0 layout)
+      7  actionSkillHolder_mc.visible = false
+     14  hotbar_mc.onInit()
+     18  return
+
+== hotBar_fla.MainTimeline::dmResOrig   (34 statements, 11 layout)
+      5  l4 = uint(0)
+     10  l5 = uint(0)
+     14  l6 = undefined
+     23  arg1 = Number((arg1 / uiScaling))
+     31  arg2 = Number((arg2 / uiScaling))
+     56  l3 = uint(Math.floor(((arg1 / arg2) * (designResolution.y / uiScaling))))
+     65  if (l3 !< designResolution.x) goto L290
+     72  l4 = uint(0)
+     79  if (l3 !> baseBarWidth) goto L104
+    102  l4 = uint(Math.floor(((l3 - baseBarWidth) / visualSlotWidth)))
+    104  L104:
+    125  l5 = uint((((barStopWidth + baseBarWidth) + (l4 * visualSlotWidth)) + 5))
+    150  hotbar_mc.scrollRect = new Rectangle(0, 0, l5, hotbar_mc.height)
+    156  l6 = 12
+    164  if (l4 !< maxSlots) goto L187
+    175  if (!hotbar_mc.isSkillBarShown) goto L187
+    184  endPiece_mc.visible = true
+    187  L187:
+    207  hotbar_mc.x = (((l6 + designResolution.x) - l5) * 0.5)
+    235  showLog_mc.x = (((hotbar_mc.x + l5) - showLog_mc.width) + l6)
+    252  endPiece_mc.x = (hotbar_mc.x + l5)
+    271  actionSkillHolder_mc.x = (hotbar_mc.x + actionsPos)
+    282  ExternalInterface.call("updateSlots", l4)
+    286  goto L362
+    290  L290:
+    296  hotbar_mc.x = 0
+    304  hotbar_mc.scrollRect = null
+    318  showLog_mc.x = hotbar_mc.logBtnPosX
+    326  endPiece_mc.visible = false
+    345  actionSkillHolder_mc.x = (hotbar_mc.x + actionsPos)
+    358  ExternalInterface.call("updateSlots", maxSlots)
+    362  L362:
+    363  resizeExpBar()
+    367  return
+
+== hotBar_fla.MainTimeline::resizeExpBar   (16 statements, 2 layout)
+      5  l1 = uint(0)
+      7  l2 = NaN
+     16  if (hotbar_mc.expBar_mc == null) goto L105
+     28  if (hotbar_mc.scrollRect == null) goto L58
+     54  goto L61
+     58  L58:
+     61  L61:
+     62  l1 = uint((uint((hotbar_mc.scrollRect.width - hotbar_mc.expBar_mc.x)) ?: uint(0)))
+     66  if (l1 == 0) goto L89
+     85  goto L92
+     89  L89:
+     92  L92:
+     93  l2 = Number((Number(((l1 / designResolution.x) + expLengthOffsetPercentage)) ?: 0.977))
+    102  hotbar_mc.expBar_mc.scaleX = l2
+    105  L105:
+    105  return
+
+== hotBar_fla.MainTimeline::onEventDown   (28 statements, 0 layout)
+      5  l4 = null
+      8  l2 = false
+     11  l3 = ""
+     19  if (!hotbar_mc.isSkillBarShown) goto L248
+     51  if (!(startsWith(events[arg1], "IE UISelectSlot") && !isDragging)) goto L158
+     84  l3 = events[arg1].substr(15, (events[arg1].length - 15))
+    100  if (!(!(l3 == "") && !(l3 == null))) goto L154
+    112  arg1 = Number((Number(l3) - 1))
+    116  if (arg1 != -1) goto L124
+    123  arg1 = 9
+    124  L124:
+    139  l4 = hotbar_mc.slotholder_mc.getSlot(arg1)
+    141  if (!l4) goto L154
+    148  l4.onClick(null)
+    153  l2 = true
+    154  L154:
+    154  goto L248
+    158  L158:
+    181  if (!((events[arg1] == "IE UIHotBarPrev") && !isDragging)) goto L205
+    195  hotbar_mc.cycleHotBar_mc.cycleHotBar([true])
+    200  l2 = true
+    201  goto L248
+    205  L205:
+    228  if (!((events[arg1] == "IE UIHotBarNext") && !isDragging)) goto L248
+    242  hotbar_mc.cycleHotBar_mc.cycleHotBar([false])
+    247  l2 = true
+    248  L248:
+    249  return l2
+
+== hotBar_fla.MainTimeline::onEventUp   (1 statements, 0 layout)
+      3  return false
+
+== hotBar_fla.MainTimeline::dmLay   (40 statements, 11 layout)
+      4  l1 = null
+      8  l2 = null
+     15  l1 = hotbar_mc
+     19  if (!l1) goto L264
+     32  l1.scaleX = (1562 / 1000)
+     44  l1.scaleY = (1562 / 1000)
+     67  l1.scrollRect = new Rectangle(286, 0, 746, 180)
+     75  l1.x = 391
+     83  l1.y = 791
+     92  l2 = l1.chatBtn_mc
+     96  if (!l2) goto L106
+    103  l2.visible = false
+    106  L106:
+    112  l2 = l1.actionsButton_mc
+    116  if (!l2) goto L135
+    125  l2.x = 995
+    132  l2.y = 63
+    135  L135:
+    141  l2 = l1.expBar_mc
+    145  if (!l2) goto L161
+    158  l2.scaleX = (517 / 1000)
+    161  L161:
+    166  l2 = showLog_mc
+    170  if (!l2) goto L180
+    177  l2.visible = false
+    180  L180:
+    185  l2 = endPiece_mc
+    189  if (!l2) goto L199
+    196  l2.visible = false
+    199  L199:
+    204  l2 = actionSkillHolder_mc
+    208  if (!l2) goto L252
+    221  l2.scaleX = (1562 / 1000)
+    233  l2.scaleY = (1562 / 1000)
+    241  l2.x = 1525
+    249  l2.y = 673
+    252  L252:
+    260  ExternalInterface.call("updateSlots", 12)
+    264  L264:
+    264  return
+
+== hotBar_fla.MainTimeline::onEventInit   (4 statements, 0 layout)
+      3  dmInitOrig()
+      8  dmLay()
+     13  dmHook()
+     17  return
+
+== hotBar_fla.MainTimeline::onEventResolution   (2 statements, 0 layout)
+      3  dmLay()
+      7  return
+
+========== partyInventory_p.swf : SUMMARY ==========
+partyInventory_p.swf         stage 2560x1080 layout="fixed" keepCustomInScreen=true sysPanelX=2 sysPanelY=41 sysPanelW=676 sysPanelH=1088 uiLeft=0 uiRight=680 uiTop=45 uiMinHeight=190 uiMinWidth=150 isDragging=false
+    startMoveWindow      <- fn#34
+    cancelMoveWindow     <- fn#35
+    setPosition        "topright", "screen", "topright"  <- partyInventory_fla.MainTimeline::dmResOrig
+    setPosition        "topright", "screen", "topright"  <- partyInventory_fla.MainTimeline::dmInitOrig
+    registerAnchorId   ("partyInventory" + arg1)  <- partyInventory_fla.MainTimeline::dmAnchorOrig
+    setMcSize          682, (l2 ?: 1152)  <- partyInventory_fla.partyInventory_1::setMinimised
+    setMcSize          l42, 1080  <- partyInventory_fla.MainTimeline::dmLay
+    setPosition        "topleft", "screen", "topleft"  <- partyInventory_fla.MainTimeline::dmLay
+
+========== partyInventory_p.swf : BYTECODE ==========
+partyInventory_p.swf: stage 2560x1080, 60 fps, 1 frames, SWF 12, document class partyInventory_fla.MainTimeline
+
+== partyInventory_fla.MainTimeline::onEventDown   (95 statements, 0 layout)
+      3  l4 = false
+      6  l2 = false
+     16  l3 = events[arg1]
+     17  goto L238
+     21  L21:
+     23  l2 = true
+     24  goto L432
+     28  L28:
+     30  l2 = true
+     31  goto L432
+     35  L35:
+     40  inventory_mc.subTabPrevious()
+     51  inventory_mc.lb_mc.showHL()
+     56  l2 = true
+     57  goto L432
+     61  L61:
+     66  inventory_mc.subTabNext()
+     77  inventory_mc.rb_mc.showHL()
+     82  l2 = true
+     83  goto L432
+     87  L87:
+     95  l4 = canShowTooltip()
+     97  if (!l4) goto L114
+    107  hasTooltipEnabled = !hasTooltipEnabled
+    110  goto L119
+    114  L114:
+    116  hasTooltipEnabled = false
+    119  L119:
+    123  if (!hasTooltipEnabled) goto L135
+    128  showTooltip()
+    131  goto L140
+    135  L135:
+    136  hideTooltip()
+    140  L140:
+    142  if (!l4) goto L159
+    155  ExternalInterface.call("PlaySound", "UI_Game_Dialog_Click")
+    159  L159:
+    160  l2 = true
+    161  goto L432
+    165  L165:
+    173  inventory_mc.tooltips_mc.scrollUp()
+    178  l2 = true
+    179  goto L432
+    183  L183:
+    191  inventory_mc.tooltips_mc.scrollDown()
+    196  l2 = true
+    197  goto L432
+    201  L201:
+    206  if (!hasTooltipEnabled) goto L222
+    211  hideTooltip()
+    217  hasCanceled = true
+    221  l2 = true
+    222  L222:
+    222  goto L432
+    226  L226:
+    228  l2 = true
+    229  goto L432
+    233  L233:
+    234  goto L432
+    238  L238:
+    246  l5 = events[arg1]
+    253  if ("IE UIAccept" !== l5) goto L263
+    259  goto L395
+    263  L263:
+    268  if ("IE ControllerContextMenu" !== l5) goto L278
+    274  goto L395
+    278  L278:
+    283  if ("IE UITabPrev" !== l5) goto L293
+    289  goto L395
+    293  L293:
+    298  if ("IE UITabNext" !== l5) goto L308
+    304  goto L395
+    308  L308:
+    313  if ("IE UIShowTooltip" !== l5) goto L323
+    319  goto L395
+    323  L323:
+    328  if ("IE UITooltipUp" !== l5) goto L338
+    334  goto L395
+    338  L338:
+    343  if ("IE UITooltipDown" !== l5) goto L353
+    349  goto L395
+    353  L353:
+    358  if ("IE UICancel" !== l5) goto L368
+    364  goto L395
+    368  L368:
+    373  if ("IE ToggleInGameMenu" !== l5) goto L383
+    379  goto L395
+    383  L383:
+    383  goto L393
+    389  goto L395
+    393  L393:
+    395  L395:
+    397  switch ((0 ?: 9)) default L233, cases L21 L28 L35 L61 L87 L165 L183 L201 L226 L233
+    432  L432:
+    433  return l2
+
+== partyInventory_fla.MainTimeline::onEventUp   (93 statements, 0 layout)
+      3  l2 = false
+      4  goto L210
+      8  L8:
+     18  l2 = inventory_mc.onContextMenuInputUp()
+     19  goto L428
+     23  L23:
+     25  l2 = true
+     26  goto L428
+     30  L30:
+     35  inventory_mc.cursorShowActionMenu()
+     40  l2 = true
+     41  goto L428
+     45  L45:
+     53  inventory_mc.lb_mc.hideHL()
+     58  l2 = true
+     59  goto L428
+     63  L63:
+     71  inventory_mc.rb_mc.hideHL()
+     76  l2 = true
+     77  goto L428
+     81  L81:
+     83  l2 = true
+     84  goto L428
+     88  L88:
+     93  if (!hasCanceled) goto L102
+     99  hasCanceled = false
+    102  L102:
+    106  inventory_mc.closeUIBtn()
+    111  l2 = true
+    112  goto L428
+    116  L116:
+    124  inventory_mc.tooltips_mc.stopScrolling()
+    129  l2 = true
+    130  goto L428
+    134  L134:
+    142  inventory_mc.tooltips_mc.stopScrolling()
+    147  l2 = true
+    148  goto L428
+    152  L152:
+    157  if (!hasTooltipEnabled) goto L169
+    165  inventory_mc.toggleCompareMode()
+    169  L169:
+    170  l2 = true
+    171  goto L428
+    175  L175:
+    185  ExternalInterface.call("PlaySound", "UI_Game_Inventory_Close")
+    195  ExternalInterface.call("hideUI")
+    200  l2 = true
+    201  goto L428
+    205  L205:
+    206  goto L428
+    210  L210:
+    218  l3 = events[arg1]
+    223  if ("IE ContextMenu" !== l3) goto L233
+    229  goto L385
+    233  L233:
+    237  if ("IE UIAccept" !== l3) goto L247
+    243  goto L385
+    247  L247:
+    251  if ("IE ControllerContextMenu" !== l3) goto L261
+    257  goto L385
+    261  L261:
+    265  if ("IE UITabPrev" !== l3) goto L275
+    271  goto L385
+    275  L275:
+    279  if ("IE UITabNext" !== l3) goto L289
+    285  goto L385
+    289  L289:
+    293  if ("IE UIShowTooltip" !== l3) goto L303
+    299  goto L385
+    303  L303:
+    307  if ("IE UICancel" !== l3) goto L317
+    313  goto L385
+    317  L317:
+    321  if ("IE UITooltipUp" !== l3) goto L331
+    327  goto L385
+    331  L331:
+    335  if ("IE UITooltipDown" !== l3) goto L345
+    341  goto L385
+    345  L345:
+    349  if ("IE UICompareItems" !== l3) goto L359
+    355  goto L385
+    359  L359:
+    363  if ("IE ToggleInGameMenu" !== l3) goto L373
+    369  goto L385
+    373  L373:
+    373  goto L383
+    379  goto L385
+    383  L383:
+    385  L385:
+    387  switch ((0 ?: 11)) default L205, cases L8 L23 L30 L45 L63 L81 L88 L116 L134 L152 L175 L205
+    428  L428:
+    429  return l2
+
+== partyInventory_fla.MainTimeline::dmResOrig   (6 statements, 4 layout)
+     22  if (!(!(screenWidth == arg1) || !(screenHeight == arg2))) goto L55
+     41  ExternalInterface.call("setPosition", "topright", "screen", "topright")
+     47  screenWidth = arg1
+     52  screenHeight = arg2
+     55  L55:
+     55  return
+
+== partyInventory_fla.MainTimeline::dmInitOrig   (11 statements, 1 layout)
+      6  inventory_mc.init()
+     18  inventory_mc.title_txt.mouseEnabled = false
+     24  l1 = uint(0)
+     25  goto L46
+     29  L29:
+     39  checkBtn_array[l1].id = l1
+     45  l1 = uint((l1 + 1))
+     46  L46:
+     54  if (l1 < checkBtn_array.length) goto L29
+     73  ExternalInterface.call("setPosition", "topright", "screen", "topright")
+     77  return
+
+== partyInventory_fla.MainTimeline::dmLay   (567 statements, 126 layout)
+      4  l1 = null
+     11  l2 = Number(dmCell)
+     18  l3 = Number(dmState)
+     25  l4 = Number(dmW)
+     32  l5 = Number(dmB)
+     39  l6 = Number(dmOX)
+     46  l7 = Number(dmOXok)
+     51  l8 = 0
+     56  l9 = 0
+     61  l10 = 0
+     66  l11 = 0
+     71  l12 = 0
+     76  l13 = 0
+     81  l14 = 0
+     86  l15 = 0
+     91  l16 = 0
+     96  l17 = 0
+    101  l18 = 0
+    106  l19 = 0
+    111  l20 = 0
+    116  l21 = 0
+    121  l22 = 0
+    126  l23 = 0
+    131  l24 = 0
+    136  l25 = 0
+    141  l26 = 0
+    146  l27 = 0
+    151  l28 = 0
+    156  l29 = 0
+    161  l30 = 0
+    166  l31 = 0
+    171  l32 = 0
+    176  l33 = 0
+    181  l34 = 0
+    186  l35 = 0
+    191  l36 = 0
+    196  l37 = 0
+    201  l38 = 0
+    206  l39 = 0
+    211  l40 = 0
+    216  l41 = 0
+    221  l42 = 0
+    226  l43 = 0
+    231  l44 = 0
+    236  l45 = 0
+    241  l46 = 0
+    246  l47 = 0
+    251  l48 = 0
+    256  l49 = 0
+    261  l50 = 0
+    266  l51 = 0
+    272  l8 = 600
+    278  l10 = 1080
+    283  l11 = Number(l5)
+    289  if (l10 !< l11) goto L300
+    296  goto L303
+    300  L300:
+    303  L303:
+    304  l9 = Number((Number(l10) ?: Number(l11)))
+    310  if (l8 !> l9) goto L321
+    317  goto L324
+    321  L321:
+    324  L324:
+    325  l12 = Number((Number(l8) ?: Number(l9)))
+    336  l13 = Number(((l12 - 8) - 2))
+    344  l9 = Number((13 / 10))
+    353  l8 = Number((l13 / 720))
+    359  if (l9 !< l8) goto L370
+    366  goto L373
+    370  L370:
+    373  L373:
+    374  l14 = Number((Number(l9) ?: Number(l8)))
+    382  l15 = Number((50 * l14))
+    390  l16 = Number((26 * l14))
+    398  l17 = Number((8 * l14))
+    406  l18 = Number((116 * l14))
+    414  l19 = Number((40 * l14))
+    425  l20 = Number(((l18 - l19) - 4))
+    436  l21 = Number(((74 * l14) + 6))
+    447  l22 = Number(((l21 + l19) + 4))
+    458  l23 = Number(((l21 + l18) + 12))
+    469  l24 = Number(((l13 - l16) - 12))
+    477  l25 = Number((l24 - l23))
+    486  l26 = Number((l25 / 627))
+    495  l27 = Number((337 * l26))
+    503  l28 = Number((l17 + 12))
+    514  l29 = Number(((l28 + l27) + 12))
+    528  l11 = Number((((17 / 10) * l2) / 76))
+    543  l10 = Number(((l25 - (16 * l14)) / 360))
+    549  if (l11 !< l10) goto L560
+    556  goto L563
+    560  L560:
+    563  L563:
+    564  l8 = Number((Number(l11) ?: Number(l10)))
+    595  l9 = Number((((((l4 - 160) - 80) - ((l29 + 12) + l17)) - (16 * l14)) / 680))
+    601  if (l8 !< l9) goto L612
+    608  goto L615
+    612  L612:
+    615  L615:
+    616  l30 = Number((Number(l8) ?: Number(l9)))
+    631  l31 = Number(((680 * l30) + (16 * l14)))
+    655  l32 = Number(Number(int(((((l29 + l31) + 12) + l17) + (999 / 1000)))))
+    672  l33 = Number((((l4 - l32) / 2) - (l7 * l6)))
+    677  l34 = 8
+    681  if (!l3) goto L694
+    688  l35 = 1
+    690  goto L699
+    694  L694:
+    697  l35 = 0
+    699  L699:
+    713  l9 = Number(((l2 / 50) * (880 / 1000)))
+    731  l8 = Number(((l31 - (2 * (6 * l14))) / 652))
+    737  if (l9 !< l8) goto L748
+    744  goto L751
+    748  L748:
+    751  L751:
+    752  l36 = Number((Number(l9) ?: Number(l8)))
+    769  l37 = Number(((l25 - (2 * (6 * l14))) / l36))
+    782  l38 = Number(Number(int(((l37 - 56) / 56))))
+    800  l39 = Number((l29 + ((l31 - (628 * l36)) / 2)))
+    811  l40 = Number((l23 + (6 * l14)))
+    819  l8 = Number((16 / 10))
+    830  l10 = Number(((l20 - 18) / 41))
+    845  l11 = Number((((l31 - 18) - 24) / 735))
+    851  if (l10 !< l11) goto L862
+    858  goto L865
+    862  L862:
+    865  L865:
+    866  l9 = Number((Number(l10) ?: Number(l11)))
+    872  if (l8 !< l9) goto L883
+    879  goto L886
+    883  L883:
+    886  L886:
+    887  l41 = Number((Number(l8) ?: Number(l9)))
+    892  l9 = Number(l4)
+    897  l8 = Number(l32)
+    903  if (l9 !> l8) goto L914
+    910  goto L917
+    914  L914:
+    917  L917:
+    928  l42 = Number(Number(int(((Number(l9) ?: Number(l8)) + (999 / 1000)))))
+    933  l30 = Number(l36)
+    938  l43 = Number(l33)
+    943  l44 = Number(l34)
+    948  l45 = Number(l32)
+    953  l46 = Number(l13)
+    961  l47 = Number((50 * l36))
+    965  l1 = this
+    973  l1 = l1.inventory_mc
+    977  if (!l1) goto L1009
+    985  l1.scaleX = 1
+    992  l1.scaleY = 1
+    999  l1.x = l33
+   1006  l1.y = l34
+   1009  L1009:
+   1011  l1 = this
+   1019  l1 = l1.inventory_mc
+   1023  if (!l1) goto L1136
+   1033  l1 = l1.bgFrame_mc
+   1037  if (!l1) goto L1136
+   1050  l1 = l1.getChildAt(0)
+   1054  if (!l1) goto L1136
+   1068  l1 = l1.getChildByName("j0")
+   1072  if (!l1) goto L1136
+   1085  l1 = l1.getChildAt(0)
+   1089  if (!l1) goto L1136
+   1097  l1.x = l29
+   1107  l1.y = (l22 + l20)
+   1117  l1.scaleX = (l31 / 40)
+   1133  l1.scaleY = (((l24 - l22) - l20) / 40)
+   1136  L1136:
+   1138  l1 = this
+   1146  l1 = l1.inventory_mc
+   1150  if (!l1) goto L1265
+   1160  l1 = l1.bgFrame_mc
+   1164  if (!l1) goto L1265
+   1177  l1 = l1.getChildAt(0)
+   1181  if (!l1) goto L1265
+   1195  l1 = l1.getChildByName("j0")
+   1199  if (!l1) goto L1265
+   1212  l1 = l1.getChildAt(1)
+   1216  if (!l1) goto L1265
+   1235  l1.x = (0 + ((l35 * -4000) * 2))
+   1242  l1.y = 0
+   1252  l1.scaleX = (l32 / 40)
+   1262  l1.scaleY = (l13 / 40)
+   1265  L1265:
+   1267  l1 = this
+   1275  l1 = l1.inventory_mc
+   1279  if (!l1) goto L1393
+   1289  l1 = l1.bgFrame_mc
+   1293  if (!l1) goto L1393
+   1306  l1 = l1.getChildAt(0)
+   1310  if (!l1) goto L1393
+   1324  l1 = l1.getChildByName("j1")
+   1328  if (!l1) goto L1393
+   1341  l1 = l1.getChildAt(0)
+   1345  if (!l1) goto L1393
+   1353  l1.x = l29
+   1360  l1.y = l22
+   1375  l1.scaleX = (l14 * (500 / 1000))
+   1390  l1.scaleY = (l14 * (500 / 1000))
+   1393  L1393:
+   1395  l1 = this
+   1403  l1 = l1.inventory_mc
+   1407  if (!l1) goto L1545
+   1417  l1 = l1.bgFrame_mc
+   1421  if (!l1) goto L1545
+   1434  l1 = l1.getChildAt(0)
+   1438  if (!l1) goto L1545
+   1452  l1 = l1.getChildByName("j1")
+   1456  if (!l1) goto L1545
+   1469  l1 = l1.getChildAt(1)
+   1473  if (!l1) goto L1545
+   1495  l1.x = (l29 + (48 * (l14 * (500 / 1000))))
+   1502  l1.y = l22
+   1527  l1.scaleX = ((l31 - (96 * (l14 * (500 / 1000)))) / 928)
+   1542  l1.scaleY = (l14 * (500 / 1000))
+   1545  L1545:
+   1547  l1 = this
+   1555  l1 = l1.inventory_mc
+   1559  if (!l1) goto L1690
+   1569  l1 = l1.bgFrame_mc
+   1573  if (!l1) goto L1690
+   1586  l1 = l1.getChildAt(0)
+   1590  if (!l1) goto L1690
+   1604  l1 = l1.getChildByName("j1")
+   1608  if (!l1) goto L1690
+   1621  l1 = l1.getChildAt(2)
+   1625  if (!l1) goto L1690
+   1650  l1.x = ((l29 + l31) - (48 * (l14 * (500 / 1000))))
+   1657  l1.y = l22
+   1672  l1.scaleX = (l14 * (500 / 1000))
+   1687  l1.scaleY = (l14 * (500 / 1000))
+   1690  L1690:
+   1692  l1 = this
+   1700  l1 = l1.inventory_mc
+   1704  if (!l1) goto L1842
+   1714  l1 = l1.bgFrame_mc
+   1718  if (!l1) goto L1842
+   1731  l1 = l1.getChildAt(0)
+   1735  if (!l1) goto L1842
+   1749  l1 = l1.getChildByName("j1")
+   1753  if (!l1) goto L1842
+   1766  l1 = l1.getChildAt(3)
+   1770  if (!l1) goto L1842
+   1778  l1.x = l29
+   1799  l1.y = (l22 + (48 * (l14 * (500 / 1000))))
+   1814  l1.scaleX = (l14 * (500 / 1000))
+   1839  l1.scaleY = ((l20 - (96 * (l14 * (500 / 1000)))) / 138)
+   1842  L1842:
+   1844  l1 = this
+   1852  l1 = l1.inventory_mc
+   1856  if (!l1) goto L2018
+   1866  l1 = l1.bgFrame_mc
+   1870  if (!l1) goto L2018
+   1883  l1 = l1.getChildAt(0)
+   1887  if (!l1) goto L2018
+   1901  l1 = l1.getChildByName("j1")
+   1905  if (!l1) goto L2018
+   1918  l1 = l1.getChildAt(4)
+   1922  if (!l1) goto L2018
+   1944  l1.x = (l29 + (48 * (l14 * (500 / 1000))))
+   1965  l1.y = (l22 + (48 * (l14 * (500 / 1000))))
+   1990  l1.scaleX = ((l31 - (96 * (l14 * (500 / 1000)))) / 928)
+   2015  l1.scaleY = ((l20 - (96 * (l14 * (500 / 1000)))) / 138)
+   2018  L2018:
+   2020  l1 = this
+   2028  l1 = l1.inventory_mc
+   2032  if (!l1) goto L2187
+   2042  l1 = l1.bgFrame_mc
+   2046  if (!l1) goto L2187
+   2059  l1 = l1.getChildAt(0)
+   2063  if (!l1) goto L2187
+   2077  l1 = l1.getChildByName("j1")
+   2081  if (!l1) goto L2187
+   2094  l1 = l1.getChildAt(5)
+   2098  if (!l1) goto L2187
+   2123  l1.x = ((l29 + l31) - (48 * (l14 * (500 / 1000))))
+   2144  l1.y = (l22 + (48 * (l14 * (500 / 1000))))
+   2159  l1.scaleX = (l14 * (500 / 1000))
+   2184  l1.scaleY = ((l20 - (96 * (l14 * (500 / 1000)))) / 138)
+   2187  L2187:
+   2189  l1 = this
+   2197  l1 = l1.inventory_mc
+   2201  if (!l1) goto L2332
+   2211  l1 = l1.bgFrame_mc
+   2215  if (!l1) goto L2332
+   2228  l1 = l1.getChildAt(0)
+   2232  if (!l1) goto L2332
+   2246  l1 = l1.getChildByName("j1")
+   2250  if (!l1) goto L2332
+   2263  l1 = l1.getChildAt(6)
+   2267  if (!l1) goto L2332
+   2275  l1.x = l29
+   2299  l1.y = ((l22 + l20) - (48 * (l14 * (500 / 1000))))
+   2314  l1.scaleX = (l14 * (500 / 1000))
+   2329  l1.scaleY = (l14 * (500 / 1000))
+   2332  L2332:
+   2334  l1 = this
+   2342  l1 = l1.inventory_mc
+   2346  if (!l1) goto L2501
+   2356  l1 = l1.bgFrame_mc
+   2360  if (!l1) goto L2501
+   2373  l1 = l1.getChildAt(0)
+   2377  if (!l1) goto L2501
+   2391  l1 = l1.getChildByName("j1")
+   2395  if (!l1) goto L2501
+   2408  l1 = l1.getChildAt(7)
+   2412  if (!l1) goto L2501
+   2434  l1.x = (l29 + (48 * (l14 * (500 / 1000))))
+   2458  l1.y = ((l22 + l20) - (48 * (l14 * (500 / 1000))))
+   2483  l1.scaleX = ((l31 - (96 * (l14 * (500 / 1000)))) / 928)
+   2498  l1.scaleY = (l14 * (500 / 1000))
+   2501  L2501:
+   2503  l1 = this
+   2511  l1 = l1.inventory_mc
+   2515  if (!l1) goto L2663
+   2525  l1 = l1.bgFrame_mc
+   2529  if (!l1) goto L2663
+   2542  l1 = l1.getChildAt(0)
+   2546  if (!l1) goto L2663
+   2560  l1 = l1.getChildByName("j1")
+   2564  if (!l1) goto L2663
+   2577  l1 = l1.getChildAt(8)
+   2581  if (!l1) goto L2663
+   2606  l1.x = ((l29 + l31) - (48 * (l14 * (500 / 1000))))
+   2630  l1.y = ((l22 + l20) - (48 * (l14 * (500 / 1000))))
+   2645  l1.scaleX = (l14 * (500 / 1000))
+   2660  l1.scaleY = (l14 * (500 / 1000))
+   2663  L2663:
+   2666  l48 = 21
+   2670  l1 = this
+   2678  l1 = l1.inventory_mc
+   2682  if (!l1) goto L2728
+   2692  l1 = l1.listHolder_mc
+   2696  if (!l1) goto L2728
+   2704  l1.x = l39
+   2711  l1.y = l40
+   2718  l1.scaleX = l36
+   2725  l1.scaleY = l36
+   2728  L2728:
+   2730  l1 = this
+   2738  l1 = l1.inventory_mc
+   2742  if (!l1) goto L2802
+   2752  l1 = l1.faderTop
+   2756  if (!l1) goto L2802
+   2764  l1.x = l39
+   2771  l1.y = l40
+   2789  l1.scaleX = (((1 * l36) * 628) / 650)
+   2799  l1.scaleY = (1 * l36)
+   2802  L2802:
+   2804  l1 = this
+   2812  l1 = l1.inventory_mc
+   2816  if (!l1) goto L2882
+   2826  l1 = l1.faderBot
+   2830  if (!l1) goto L2882
+   2838  l1.x = l39
+   2851  l1.y = (l40 + (l37 * l36))
+   2869  l1.scaleX = (((1 * l36) * 628) / 650)
+   2879  l1.scaleY = (-1 * l36)
+   2882  L2882:
+   2884  l1 = this
+   2892  l1 = l1.inventory_mc
+   2896  if (!l1) goto L2925
+   2906  l1 = l1.list
+   2910  if (!l1) goto L2925
+   2921  l1.setFrame(628, l37)
+   2925  L2925:
+   2927  l1 = this
+   2935  l1 = l1.inventory_mc
+   2939  if (!l1) goto L2977
+   2949  l1 = l1.list
+   2953  if (!l1) goto L2977
+   2963  l1 = l1.m_scrollbar_mc
+   2967  if (!l1) goto L2977
+   2973  l1.scrollbarVisible()
+   2977  L2977:
+   2979  l1 = this
+   2987  l1 = l1.inventory_mc
+   2991  if (!l1) goto L3048
+   3001  l1 = l1.sortByBg_mc
+   3005  if (!l1) goto L3048
+   3013  l1.x = l29
+   3020  l1.y = l22
+   3031  l1.scaleX = (l31 / 665)
+   3045  l1.scaleY = ((l24 - l22) / 827)
+   3048  L3048:
+   3051  l8 = Number(l14)
+   3060  l9 = Number((l25 / 470))
+   3066  if (l8 !< l9) goto L3077
+   3073  goto L3080
+   3077  L3077:
+   3080  L3080:
+   3081  l49 = Number((Number(l8) ?: Number(l9)))
+   3085  l1 = this
+   3093  l1 = l1.inventory_mc
+   3097  if (!l1) goto L3179
+   3107  l1 = l1.sortBy_mc
+   3111  if (!l1) goto L3179
+   3135  l1.x = (((l29 + (l31 / 2)) - 0) - (331 * l49))
+   3162  l1.y = ((l23 + ((l25 - (444 * l49)) / 2)) - (163 * l49))
+   3169  l1.scaleX = l49
+   3176  l1.scaleY = l49
+   3179  L3179:
+   3200  l50 = Number(((l22 + (l20 / 2)) - ((20500 / 1000) * l41)))
+   3204  l1 = this
+   3212  l1 = l1.inventory_mc
+   3216  if (!l1) goto L3272
+   3226  l1 = l1.tabs_mc
+   3230  if (!l1) goto L3272
+   3248  l1.x = ((l29 + l48) + (151 * l41))
+   3255  l1.y = l50
+   3262  l1.scaleX = l41
+   3269  l1.scaleY = l41
+   3272  L3272:
+   3274  l1 = this
+   3282  l1 = l1.inventory_mc
+   3286  if (!l1) goto L3347
+   3296  l1 = l1.allBtn_mc
+   3300  if (!l1) goto L3347
+   3317  l1.x = ((l29 + l48) + (100 * l41))
+   3330  l1.y = (l50 + (0 * l41))
+   3337  l1.scaleX = l41
+   3344  l1.scaleY = l41
+   3347  L3347:
+   3349  l1 = this
+   3357  l1 = l1.inventory_mc
+   3361  if (!l1) goto L3423
+   3371  l1 = l1.autosortBtn_mc
+   3375  if (!l1) goto L3423
+   3393  l1.x = ((l29 + l48) + (518 * l41))
+   3406  l1.y = (l50 + (0 * l41))
+   3413  l1.scaleX = l41
+   3420  l1.scaleY = l41
+   3423  L3423:
+   3425  l1 = this
+   3433  l1 = l1.inventory_mc
+   3437  if (!l1) goto L3499
+   3447  l1 = l1.sortByBtn_mc
+   3451  if (!l1) goto L3499
+   3469  l1.x = ((l29 + l48) + (569 * l41))
+   3482  l1.y = (l50 + (0 * l41))
+   3489  l1.scaleX = l41
+   3496  l1.scaleY = l41
+   3499  L3499:
+   3501  l1 = this
+   3509  l1 = l1.inventory_mc
+   3513  if (!l1) goto L3575
+   3523  l1 = l1.view_mc
+   3527  if (!l1) goto L3575
+   3545  l1.x = ((l29 + l48) + (620 * l41))
+   3558  l1.y = (l50 + (6 * l41))
+   3565  l1.scaleX = l41
+   3572  l1.scaleY = l41
+   3575  L3575:
+   3577  l1 = this
+   3589  l1 = l1.getChildByName("dmIcoAll")
+   3593  if (!l1) goto L3649
+   3613  l1.x = (l33 + ((l29 + l48) + (100 * l41)))
+   3626  l1.y = ((l34 + l50) + 0)
+   3636  l1.scaleX = (l41 * 1)
+   3646  l1.scaleY = (l41 * 1)
+   3649  L3649:
+   3651  l1 = this
+   3663  l1 = l1.getChildByName("dmIcoSort")
+   3667  if (!l1) goto L3724
+   3688  l1.x = (l33 + ((l29 + l48) + (518 * l41)))
+   3701  l1.y = ((l34 + l50) + 0)
+   3711  l1.scaleX = (l41 * 1)
+   3721  l1.scaleY = (l41 * 1)
+   3724  L3724:
+   3726  l1 = this
+   3738  l1 = l1.getChildByName("dmIcoSortBy")
+   3742  if (!l1) goto L3799
+   3763  l1.x = (l33 + ((l29 + l48) + (569 * l41)))
+   3776  l1.y = ((l34 + l50) + 0)
+   3786  l1.scaleX = (l41 * 1)
+   3796  l1.scaleY = (l41 * 1)
+   3799  L3799:
+   3801  l1 = this
+   3813  l1 = l1.getChildByName("dmIcoW")
+   3817  if (!l1) goto L3882
+   3837  l1.x = (l33 + ((l29 + l48) + (0 * l41)))
+   3853  l1.y = ((l34 + l50) + (3 * l41))
+   3866  l1.scaleX = (l41 * (8 / 10))
+   3879  l1.scaleY = (l41 * (8 / 10))
+   3882  L3882:
+   3884  l1 = this
+   3892  l1 = l1.inventory_mc
+   3896  if (!l1) goto L3967
+   3910  l1 = l1.getChildByName("dmWeight_mc")
+   3914  if (!l1) goto L3967
+   3937  l1.x = (((l29 + l48) + (0 * l41)) + (-52 * l41))
+   3950  l1.y = (l50 + (7 * l41))
+   3957  l1.scaleX = l41
+   3964  l1.scaleY = l41
+   3967  L3967:
+   3969  l1 = this
+   3977  l1 = l1.inventory_mc
+   3981  if (!l1) goto L4051
+   3991  l1 = l1.totalGold_mc
+   3995  if (!l1) goto L4051
+   4021  l1.x = ((((l29 + l31) - l48) - (62 * l41)) - (76 * l41))
+   4034  l1.y = (l50 + (7 * l41))
+   4041  l1.scaleX = l41
+   4048  l1.scaleY = l41
+   4051  L4051:
+   4053  l1 = this
+   4061  l1 = l1.inventory_mc
+   4065  if (!l1) goto L4194
+   4075  l1 = l1.hitArea_mc
+   4079  if (!l1) goto L4194
+   4110  l1.x = (l35 * ((l29 - 6) + ((((1 - l35) * -4000) * 2) * 0)))
+   4120  l1.y = (l35 * l22)
+   4154  l1.scaleX = (((1000 / 1000) * ((l35 * (l31 + 12)) + ((1 - l35) * l32))) / 676)
+   4191  l1.scaleY = (((1000 / 1000) * ((l35 * ((l24 - l22) + 12)) + ((1 - l35) * l13))) / 1016)
+   4194  L4194:
+   4196  l1 = this
+   4204  l1 = l1.inventory_mc
+   4208  if (!l1) goto L4258
+   4218  l1 = l1.title_txt
+   4222  if (!l1) goto L4258
+   4248  l1.x = (((l32 / 2) - 252) + ((l35 * -4000) * 2))
+   4255  l1.y = 14
+   4258  L4258:
+   4260  l1 = this
+   4268  l1 = l1.inventory_mc
+   4272  if (!l1) goto L4341
+   4282  l1 = l1.close_mc
+   4286  if (!l1) goto L4341
+   4311  l1.x = (((l32 - 12) - 50) + ((l35 * -4000) * 2))
+   4318  l1.y = 12
+   4328  l1.scaleX = (50 / 23)
+   4338  l1.scaleY = (50 / 23)
+   4341  L4341:
+   4343  l1 = this
+   4351  l1 = l1.inventory_mc
+   4355  if (!l1) goto L4382
+   4365  l1 = l1.minimise_mc
+   4369  if (!l1) goto L4382
+   4379  l1.x = -8000
+   4382  L4382:
+   4384  l1 = this
+   4392  l1 = l1.inventory_mc
+   4396  if (!l1) goto L4423
+   4406  l1 = l1.keyHintsHolder_mc
+   4410  if (!l1) goto L4423
+   4420  l1.x = -8000
+   4423  L4423:
+   4425  l1 = this
+   4439  l1.uiLeft = Number(int((l33 + (1 / 2))))
+   4444  l1 = this
+   4461  l1.uiRight = Number(int(((l33 + l32) + (1 / 2))))
+   4466  l1 = this
+   4480  l1.uiTop = Number(int((l34 + (1 / 2))))
+   4485  l1 = this
+   4500  l1.uiMinHeight = Number(int((190 + (1 / 2))))
+   4505  l1 = this
+   4520  l1.uiMinWidth = Number(int((150 + (1 / 2))))
+   4526  l51 = Number(l33)
+   4534  if (dmLastSW == l42) goto L4578
+   4541  dmLastSW = l42
+   4555  ExternalInterface.call("setMcSize", l42, 1080)
+   4574  ExternalInterface.call("setPosition", "topleft", "screen", "topleft")
+   4578  L4578:
+   4578  return
+
+== partyInventory_fla.MainTimeline::onEventInit   (5 statements, 0 layout)
+      3  dmInitOrig()
+      8  dmHook()
+     15  dmLastSW = 0
+     19  dmLay()
+     23  return
+
+== partyInventory_fla.MainTimeline::onEventResolution   (7 statements, 0 layout)
+      7  dmResOrig(arg1, arg2)
+     14  if (arg2 !> 0) goto L29
+     26  dmW = ((arg1 * 1080) / arg2)
+     29  L29:
+     32  dmLastSW = 0
+     36  dmLay()
+     40  return
+
+== partyInventory_fla.MainTimeline::setAnchor   (12 statements, 0 layout)
+      5  l3 = 0
+     10  if (arg1 !>= 1000000) goto L45
+     19  l3 = Number((arg1 - 1000000))
+     25  if (l3 !< 40) goto L37
+     32  dmSetState(l3)
+     36  return
+     37  L37:
+     40  dmSetCell(l3)
+     44  return
+     45  L45:
+     50  dmAnchorOrig(arg1, arg2)
+     54  return
+
+========== characterSheet_p.swf : SUMMARY ==========
+characterSheet_p.swf         stage 2560x1080 layout="fixed" keepCustomInScreen=true sysPanelX=2 sysPanelY=40 sysPanelW=675 sysPanelH=1020 uiLeft=0 uiRight=680 uiTop=45 uiMinHeight=190 uiMinWidth=150
+    startMoveWindow      <- fn#62
+    cancelMoveWindow     <- fn#63
+    setPosition        "topleft", "screen", "topleft"  <- characterSheet_fla.MainTimeline::dmResOrig
+    setPosition        "topleft", "screen", "topleft"  <- characterSheet_fla.MainTimeline::dmInitOrig
+    setMcSize          l43, 1080  <- characterSheet_fla.MainTimeline::dmLay
+    setPosition        "topleft", "screen", "topleft"  <- characterSheet_fla.MainTimeline::dmLay
+
+========== characterSheet_p.swf : BYTECODE ==========
+characterSheet_p.swf: stage 2560x1080, 60 fps, 1 frames, SWF 12, document class characterSheet_fla.MainTimeline
+
+== characterSheet_fla.MainTimeline::onEventResize   (1 statements, 0 layout)
+      2  return
+
+== characterSheet_fla.MainTimeline::onEventUp   (35 statements, 0 layout)
+      3  l2 = false
+      4  goto L91
+      8  L8:
+     21  l2 = stats_mc.equip_mc.onContainerContextEvent()
+     23  if (l2) goto L44
+     43  l2 = stats_mc.invTabHolder_mc.onContextMenuInputUp(charHandle)
+     44  L44:
+     44  goto L173
+     48  L48:
+     53  stage.focus = null
+     56  goto L173
+     60  L60:
+     70  ExternalInterface.call("PlaySound", "UI_Game_Inventory_Close")
+     80  ExternalInterface.call("hideUI")
+     85  l2 = true
+     86  L86:
+     87  goto L173
+     91  L91:
+     99  l3 = events[arg1]
+    104  if ("IE ContextMenu" !== l3) goto L114
+    110  goto L154
+    114  L114:
+    118  if ("IE UIAccept" !== l3) goto L128
+    124  goto L154
+    128  L128:
+    132  if ("IE ToggleInGameMenu" !== l3) goto L142
+    138  goto L154
+    142  L142:
+    142  goto L152
+    148  goto L154
+    152  L152:
+    154  L154:
+    156  switch ((0 ?: 3)) default L86, cases L8 L48 L60 L86
+    173  L173:
+    174  return l2
+
+== characterSheet_fla.MainTimeline::onEventDown   (25 statements, 0 layout)
+      3  l2 = false
+      4  goto L27
+      8  L8:
+     10  l2 = true
+     11  goto L92
+     15  L15:
+     17  l2 = true
+     18  goto L92
+     22  L22:
+     23  goto L92
+     27  L27:
+     35  l3 = events[arg1]
+     40  if ("IE ContextMenu" !== l3) goto L50
+     46  goto L76
+     50  L50:
+     54  if ("IE ToggleInGameMenu" !== l3) goto L64
+     60  goto L76
+     64  L64:
+     64  goto L74
+     70  goto L76
+     74  L74:
+     76  L76:
+     78  switch ((0 ?: 2)) default L22, cases L8 L15 L22
+     92  L92:
+     93  return l2
+
+== characterSheet_fla.MainTimeline::dmResOrig   (6 statements, 4 layout)
+     22  if (!(!(screenWidth == arg1) || !(screenHeight == arg2))) goto L55
+     41  ExternalInterface.call("setPosition", "topleft", "screen", "topleft")
+     47  screenWidth = arg1
+     52  screenHeight = arg2
+     55  L55:
+     55  return
+
+== characterSheet_fla.MainTimeline::dmInitOrig   (5 statements, 1 layout)
+      5  availableStr = ""
+     12  stats_mc.init()
+     20  setGameMasterMode(false, false, true)
+     39  ExternalInterface.call("setPosition", "topleft", "screen", "topleft")
+     43  return
+
+== characterSheet_fla.MainTimeline::dmLay   (2565 statements, 530 layout)
+      4  l1 = null
+     11  l2 = Number(dmCell)
+     18  l3 = Number(dmState)
+     25  l4 = Number(dmW)
+     32  l5 = Number(dmB)
+     39  l6 = Number(dmOX)
+     46  l7 = Number(dmOXok)
+     51  l8 = 0
+     56  l9 = 0
+     61  l10 = 0
+     66  l11 = 0
+     71  l12 = 0
+     76  l13 = 0
+     81  l14 = 0
+     86  l15 = 0
+     91  l16 = 0
+     96  l17 = 0
+    101  l18 = 0
+    106  l19 = 0
+    111  l20 = 0
+    116  l21 = 0
+    121  l22 = 0
+    126  l23 = 0
+    131  l24 = 0
+    136  l25 = 0
+    141  l26 = 0
+    146  l27 = 0
+    151  l28 = 0
+    156  l29 = 0
+    161  l30 = 0
+    166  l31 = 0
+    171  l32 = 0
+    176  l33 = 0
+    181  l34 = 0
+    186  l35 = 0
+    191  l36 = 0
+    196  l37 = 0
+    201  l38 = 0
+    206  l39 = 0
+    211  l40 = 0
+    216  l41 = 0
+    221  l42 = 0
+    226  l43 = 0
+    231  l44 = 0
+    236  l45 = 0
+    241  l46 = 0
+    246  l47 = 0
+    251  l48 = 0
+    256  l49 = 0
+    261  l50 = 0
+    266  l51 = 0
+    271  l52 = 0
+    276  l53 = 0
+    281  l54 = 0
+    286  l55 = 0
+    291  l56 = 0
+    296  l57 = 0
+    301  l58 = 0
+    306  l59 = 0
+    311  l60 = 0
+    316  l61 = 0
+    321  l62 = 0
+    326  l63 = 0
+    331  l64 = 0
+    336  l65 = 0
+    341  l66 = 0
+    346  l67 = 0
+    351  l68 = 0
+    356  l69 = 0
+    361  l70 = 0
+    366  l71 = 0
+    371  l72 = 0
+    376  l73 = 0
+    381  l74 = 0
+    386  l75 = 0
+    391  l76 = 0
+    396  l77 = 0
+    402  l8 = 600
+    408  l10 = 1080
+    413  l11 = Number(l5)
+    419  if (l10 !< l11) goto L430
+    426  goto L433
+    430  L430:
+    433  L433:
+    434  l9 = Number((Number(l10) ?: Number(l11)))
+    440  if (l8 !> l9) goto L451
+    447  goto L454
+    451  L451:
+    454  L454:
+    455  l12 = Number((Number(l8) ?: Number(l9)))
+    466  l13 = Number(((l12 - 8) - 2))
+    474  l9 = Number((13 / 10))
+    483  l8 = Number((l13 / 720))
+    489  if (l9 !< l8) goto L500
+    496  goto L503
+    500  L500:
+    503  L503:
+    504  l14 = Number((Number(l9) ?: Number(l8)))
+    512  l15 = Number((50 * l14))
+    520  l16 = Number((26 * l14))
+    528  l17 = Number((8 * l14))
+    536  l18 = Number((116 * l14))
+    544  l19 = Number((40 * l14))
+    555  l20 = Number(((l18 - l19) - 4))
+    566  l21 = Number(((74 * l14) + 6))
+    577  l22 = Number(((l21 + l19) + 4))
+    588  l23 = Number(((l21 + l18) + 12))
+    599  l24 = Number(((l13 - l16) - 12))
+    607  l25 = Number((l24 - l23))
+    616  l26 = Number((l25 / 627))
+    625  l27 = Number((337 * l26))
+    633  l28 = Number((l17 + 12))
+    644  l29 = Number(((l28 + l27) + 12))
+    658  l11 = Number((((17 / 10) * l2) / 76))
+    673  l10 = Number(((l25 - (16 * l14)) / 360))
+    679  if (l11 !< l10) goto L690
+    686  goto L693
+    690  L690:
+    693  L693:
+    694  l8 = Number((Number(l11) ?: Number(l10)))
+    725  l9 = Number((((((l4 - 160) - 80) - ((l29 + 12) + l17)) - (16 * l14)) / 680))
+    731  if (l8 !< l9) goto L742
+    738  goto L745
+    742  L742:
+    745  L745:
+    746  l30 = Number((Number(l8) ?: Number(l9)))
+    761  l31 = Number(((680 * l30) + (16 * l14)))
+    785  l32 = Number(Number(int(((((l29 + l31) + 12) + l17) + (999 / 1000)))))
+    802  l33 = Number((((l4 - l32) / 2) - (l7 * l6)))
+    807  l34 = 8
+    812  l9 = Number(l30)
+    829  l10 = Number(((l18 - (2 * (13 * l14))) / 76))
+    847  l11 = Number(((l27 - (2 * (13 * l14))) / 262))
+    853  if (l10 !< l11) goto L864
+    860  goto L867
+    864  L864:
+    867  L867:
+    868  l8 = Number((Number(l10) ?: Number(l11)))
+    874  if (l9 !< l8) goto L885
+    881  goto L888
+    885  L885:
+    888  L888:
+    889  l35 = Number((Number(l9) ?: Number(l8)))
+    894  l8 = Number(l30)
+    908  l9 = Number(((l19 - (14 * l14)) / 30))
+    914  if (l8 !< l9) goto L925
+    921  goto L928
+    925  L925:
+    928  L928:
+    929  l36 = Number((Number(l8) ?: Number(l9)))
+    943  l37 = Number(((l25 - (16 * l14)) / l30))
+    954  l38 = Number((l29 + (8 * l14)))
+    965  l39 = Number((l23 + (8 * l14)))
+    969  if (!l3) goto L982
+    976  l40 = 1
+    978  goto L987
+    982  L982:
+    985  l40 = 0
+    987  L987:
+    990  l41 = Number(l33)
+    995  l42 = Number(l34)
+   1000  l9 = Number(l4)
+   1005  l8 = Number(l32)
+   1011  if (l9 !> l8) goto L1022
+   1018  goto L1025
+   1022  L1022:
+   1025  L1025:
+   1036  l43 = Number(Number(int(((Number(l9) ?: Number(l8)) + (999 / 1000)))))
+   1041  l44 = Number(l33)
+   1045  l1 = this
+   1053  l1 = l1.stats_mc
+   1057  if (!l1) goto L1089
+   1065  l1.scaleX = 1
+   1072  l1.scaleY = 1
+   1079  l1.x = l33
+   1086  l1.y = l34
+   1089  L1089:
+   1091  l1 = this
+   1099  l1 = l1.stats_mc
+   1103  if (!l1) goto L1127
+   1124  l1.scrollRect = new Rectangle(0, 0, l32, l13)
+   1127  L1127:
+   1151  l45 = Number(((l13 - (15 * l14)) + (l40 * (l22 - (l13 - (15 * l14))))))
+   1155  l1 = this
+   1163  l1 = l1.stats_mc
+   1167  if (!l1) goto L1206
+   1181  l1 = l1.getChildByName("dmDkA")
+   1185  if (!l1) goto L1206
+   1193  l1.x = l17
+   1203  l1.y = (30 * l14)
+   1206  L1206:
+   1208  l1 = this
+   1216  l1 = l1.stats_mc
+   1220  if (!l1) goto L1329
+   1234  l1 = l1.getChildByName("dmDkA")
+   1238  if (!l1) goto L1329
+   1257  l8 = 1
+   1268  l9 = Number((l32 - (2 * l17)))
+   1274  if (l8 !> l9) goto L1285
+   1281  goto L1288
+   1285  L1285:
+   1288  L1288:
+   1291  l9 = 1
+   1302  l8 = Number((l45 - (30 * l14)))
+   1308  if (l9 !> l8) goto L1319
+   1315  goto L1322
+   1319  L1319:
+   1322  L1322:
+   1326  l1.scrollRect = new Rectangle(l17, (30 * l14), (Number(l8) ?: Number(l9)), (Number(l9) ?: Number(l8)))
+   1329  L1329:
+   1331  l1 = this
+   1339  l1 = l1.stats_mc
+   1343  if (!l1) goto L1393
+   1357  l1 = l1.getChildByName("dmDkB")
+   1361  if (!l1) goto L1393
+   1383  l1.x = (l17 + (((1 - l40) * -4000) * 2))
+   1390  l1.y = l22
+   1393  L1393:
+   1395  l1 = this
+   1403  l1 = l1.stats_mc
+   1407  if (!l1) goto L1527
+   1421  l1 = l1.getChildByName("dmDkB")
+   1425  if (!l1) goto L1527
+   1455  l8 = 1
+   1463  l9 = Number((l29 - l17))
+   1469  if (l8 !> l9) goto L1480
+   1476  goto L1483
+   1480  L1480:
+   1483  L1483:
+   1486  l9 = 1
+   1500  l8 = Number(((l13 - (15 * l14)) - l22))
+   1506  if (l9 !> l8) goto L1517
+   1513  goto L1520
+   1517  L1517:
+   1520  L1520:
+   1524  l1.scrollRect = new Rectangle((l17 + (((1 - l40) * -4000) * 2)), l22, (Number(l8) ?: Number(l9)), (Number(l9) ?: Number(l8)))
+   1527  L1527:
+   1529  l1 = this
+   1537  l1 = l1.stats_mc
+   1541  if (!l1) goto L1594
+   1555  l1 = l1.getChildByName("dmDkC")
+   1559  if (!l1) goto L1594
+   1584  l1.x = ((l29 + l31) + (((1 - l40) * -4000) * 2))
+   1591  l1.y = l22
+   1594  L1594:
+   1596  l1 = this
+   1604  l1 = l1.stats_mc
+   1608  if (!l1) goto L1737
+   1622  l1 = l1.getChildByName("dmDkC")
+   1626  if (!l1) goto L1737
+   1659  l8 = 1
+   1673  l9 = Number((((l32 - l17) - l29) - l31))
+   1679  if (l8 !> l9) goto L1690
+   1686  goto L1693
+   1690  L1690:
+   1693  L1693:
+   1696  l9 = 1
+   1710  l8 = Number(((l13 - (15 * l14)) - l22))
+   1716  if (l9 !> l8) goto L1727
+   1723  goto L1730
+   1727  L1727:
+   1730  L1730:
+   1734  l1.scrollRect = new Rectangle(((l29 + l31) + (((1 - l40) * -4000) * 2)), l22, (Number(l8) ?: Number(l9)), (Number(l9) ?: Number(l8)))
+   1737  L1737:
+   1739  l1 = this
+   1747  l1 = l1.stats_mc
+   1751  if (!l1) goto L1801
+   1765  l1 = l1.getChildByName("dmDkD")
+   1769  if (!l1) goto L1801
+   1791  l1.x = (l29 + (((1 - l40) * -4000) * 2))
+   1798  l1.y = l24
+   1801  L1801:
+   1803  l1 = this
+   1811  l1 = l1.stats_mc
+   1815  if (!l1) goto L1932
+   1829  l1 = l1.getChildByName("dmDkD")
+   1833  if (!l1) goto L1932
+   1863  l8 = 1
+   1868  l9 = Number(l31)
+   1874  if (l8 !> l9) goto L1885
+   1881  goto L1888
+   1885  L1885:
+   1888  L1888:
+   1891  l9 = 1
+   1905  l8 = Number(((l13 - (15 * l14)) - l24))
+   1911  if (l9 !> l8) goto L1922
+   1918  goto L1925
+   1922  L1922:
+   1925  L1925:
+   1929  l1.scrollRect = new Rectangle((l29 + (((1 - l40) * -4000) * 2)), l24, (Number(l8) ?: Number(l9)), (Number(l9) ?: Number(l8)))
+   1932  L1932:
+   1934  l1 = this
+   1942  l1 = l1.stats_mc
+   1946  if (!l1) goto L2044
+   1956  l1 = l1.bg_mc
+   1960  if (!l1) goto L2044
+   1973  l1 = l1.getChildAt(0)
+   1977  if (!l1) goto L2044
+   1991  l1 = l1.getChildByName("w7")
+   1995  if (!l1) goto L2044
+   2008  l1 = l1.getChildAt(0)
+   2012  if (!l1) goto L2044
+   2020  l1.x = l28
+   2027  l1.y = l23
+   2034  l1.scaleX = l26
+   2041  l1.scaleY = l26
+   2044  L2044:
+   2046  l1 = this
+   2054  l1 = l1.stats_mc
+   2058  if (!l1) goto L2178
+   2068  l1 = l1.bg_mc
+   2072  if (!l1) goto L2178
+   2085  l1 = l1.getChildAt(0)
+   2089  if (!l1) goto L2178
+   2103  l1 = l1.getChildByName("wb")
+   2107  if (!l1) goto L2178
+   2120  l1 = l1.getChildAt(0)
+   2124  if (!l1) goto L2178
+   2135  l1.x = (l28 - 16)
+   2145  l1.y = (l23 - 16)
+   2160  l1.scaleX = (l14 * (500 / 1000))
+   2175  l1.scaleY = (l14 * (500 / 1000))
+   2178  L2178:
+   2180  l1 = this
+   2188  l1 = l1.stats_mc
+   2192  if (!l1) goto L2339
+   2202  l1 = l1.bg_mc
+   2206  if (!l1) goto L2339
+   2219  l1 = l1.getChildAt(0)
+   2223  if (!l1) goto L2339
+   2237  l1 = l1.getChildByName("wb")
+   2241  if (!l1) goto L2339
+   2254  l1 = l1.getChildAt(1)
+   2258  if (!l1) goto L2339
+   2283  l1.x = ((l28 - 16) + (48 * (l14 * (500 / 1000))))
+   2293  l1.y = (l23 - 16)
+   2321  l1.scaleX = (((l27 + 32) - (96 * (l14 * (500 / 1000)))) / 928)
+   2336  l1.scaleY = (l14 * (500 / 1000))
+   2339  L2339:
+   2341  l1 = this
+   2349  l1 = l1.stats_mc
+   2353  if (!l1) goto L2493
+   2363  l1 = l1.bg_mc
+   2367  if (!l1) goto L2493
+   2380  l1 = l1.getChildAt(0)
+   2384  if (!l1) goto L2493
+   2398  l1 = l1.getChildByName("wb")
+   2402  if (!l1) goto L2493
+   2415  l1 = l1.getChildAt(2)
+   2419  if (!l1) goto L2493
+   2450  l1.x = (((l28 - 16) + (l27 + 32)) - (48 * (l14 * (500 / 1000))))
+   2460  l1.y = (l23 - 16)
+   2475  l1.scaleX = (l14 * (500 / 1000))
+   2490  l1.scaleY = (l14 * (500 / 1000))
+   2493  L2493:
+   2495  l1 = this
+   2503  l1 = l1.stats_mc
+   2507  if (!l1) goto L2654
+   2517  l1 = l1.bg_mc
+   2521  if (!l1) goto L2654
+   2534  l1 = l1.getChildAt(0)
+   2538  if (!l1) goto L2654
+   2552  l1 = l1.getChildByName("wb")
+   2556  if (!l1) goto L2654
+   2569  l1 = l1.getChildAt(3)
+   2573  if (!l1) goto L2654
+   2584  l1.x = (l28 - 16)
+   2608  l1.y = ((l23 - 16) + (48 * (l14 * (500 / 1000))))
+   2623  l1.scaleX = (l14 * (500 / 1000))
+   2651  l1.scaleY = (((l25 + 32) - (96 * (l14 * (500 / 1000)))) / 138)
+   2654  L2654:
+   2656  l1 = this
+   2664  l1 = l1.stats_mc
+   2668  if (!l1) goto L2842
+   2678  l1 = l1.bg_mc
+   2682  if (!l1) goto L2842
+   2695  l1 = l1.getChildAt(0)
+   2699  if (!l1) goto L2842
+   2713  l1 = l1.getChildByName("wb")
+   2717  if (!l1) goto L2842
+   2730  l1 = l1.getChildAt(4)
+   2734  if (!l1) goto L2842
+   2759  l1.x = ((l28 - 16) + (48 * (l14 * (500 / 1000))))
+   2783  l1.y = ((l23 - 16) + (48 * (l14 * (500 / 1000))))
+   2811  l1.scaleX = (((l27 + 32) - (96 * (l14 * (500 / 1000)))) / 928)
+   2839  l1.scaleY = (((l25 + 32) - (96 * (l14 * (500 / 1000)))) / 138)
+   2842  L2842:
+   2844  l1 = this
+   2852  l1 = l1.stats_mc
+   2856  if (!l1) goto L3023
+   2866  l1 = l1.bg_mc
+   2870  if (!l1) goto L3023
+   2883  l1 = l1.getChildAt(0)
+   2887  if (!l1) goto L3023
+   2901  l1 = l1.getChildByName("wb")
+   2905  if (!l1) goto L3023
+   2918  l1 = l1.getChildAt(5)
+   2922  if (!l1) goto L3023
+   2953  l1.x = (((l28 - 16) + (l27 + 32)) - (48 * (l14 * (500 / 1000))))
+   2977  l1.y = ((l23 - 16) + (48 * (l14 * (500 / 1000))))
+   2992  l1.scaleX = (l14 * (500 / 1000))
+   3020  l1.scaleY = (((l25 + 32) - (96 * (l14 * (500 / 1000)))) / 138)
+   3023  L3023:
+   3025  l1 = this
+   3033  l1 = l1.stats_mc
+   3037  if (!l1) goto L3177
+   3047  l1 = l1.bg_mc
+   3051  if (!l1) goto L3177
+   3064  l1 = l1.getChildAt(0)
+   3068  if (!l1) goto L3177
+   3082  l1 = l1.getChildByName("wb")
+   3086  if (!l1) goto L3177
+   3099  l1 = l1.getChildAt(6)
+   3103  if (!l1) goto L3177
+   3114  l1.x = (l28 - 16)
+   3144  l1.y = (((l23 - 16) + (l25 + 32)) - (48 * (l14 * (500 / 1000))))
+   3159  l1.scaleX = (l14 * (500 / 1000))
+   3174  l1.scaleY = (l14 * (500 / 1000))
+   3177  L3177:
+   3179  l1 = this
+   3187  l1 = l1.stats_mc
+   3191  if (!l1) goto L3358
+   3201  l1 = l1.bg_mc
+   3205  if (!l1) goto L3358
+   3218  l1 = l1.getChildAt(0)
+   3222  if (!l1) goto L3358
+   3236  l1 = l1.getChildByName("wb")
+   3240  if (!l1) goto L3358
+   3253  l1 = l1.getChildAt(7)
+   3257  if (!l1) goto L3358
+   3282  l1.x = ((l28 - 16) + (48 * (l14 * (500 / 1000))))
+   3312  l1.y = (((l23 - 16) + (l25 + 32)) - (48 * (l14 * (500 / 1000))))
+   3340  l1.scaleX = (((l27 + 32) - (96 * (l14 * (500 / 1000)))) / 928)
+   3355  l1.scaleY = (l14 * (500 / 1000))
+   3358  L3358:
+   3360  l1 = this
+   3368  l1 = l1.stats_mc
+   3372  if (!l1) goto L3532
+   3382  l1 = l1.bg_mc
+   3386  if (!l1) goto L3532
+   3399  l1 = l1.getChildAt(0)
+   3403  if (!l1) goto L3532
+   3417  l1 = l1.getChildByName("wb")
+   3421  if (!l1) goto L3532
+   3434  l1 = l1.getChildAt(8)
+   3438  if (!l1) goto L3532
+   3469  l1.x = (((l28 - 16) + (l27 + 32)) - (48 * (l14 * (500 / 1000))))
+   3499  l1.y = (((l23 - 16) + (l25 + 32)) - (48 * (l14 * (500 / 1000))))
+   3514  l1.scaleX = (l14 * (500 / 1000))
+   3529  l1.scaleY = (l14 * (500 / 1000))
+   3532  L3532:
+   3534  l1 = this
+   3542  l1 = l1.stats_mc
+   3546  if (!l1) goto L3625
+   3556  l1 = l1.bg_mc
+   3560  if (!l1) goto L3625
+   3573  l1 = l1.getChildAt(0)
+   3577  if (!l1) goto L3625
+   3591  l1 = l1.getChildByName("wb")
+   3595  if (!l1) goto L3625
+   3608  l1 = l1.getChildAt(4)
+   3612  if (!l1) goto L3625
+   3622  l1.x = -12000
+   3625  L3625:
+   3627  l1 = this
+   3635  l1 = l1.stats_mc
+   3639  if (!l1) goto L3748
+   3649  l1 = l1.bg_mc
+   3653  if (!l1) goto L3748
+   3666  l1 = l1.getChildAt(0)
+   3670  if (!l1) goto L3748
+   3684  l1 = l1.getChildByName("w6")
+   3688  if (!l1) goto L3748
+   3701  l1 = l1.getChildAt(0)
+   3705  if (!l1) goto L3748
+   3724  l1.x = (l29 + ((l40 * -4000) * 2))
+   3731  l1.y = l23
+   3738  l1.scaleX = l14
+   3745  l1.scaleY = l14
+   3748  L3748:
+   3750  l1 = this
+   3758  l1 = l1.stats_mc
+   3762  if (!l1) goto L3887
+   3772  l1 = l1.bg_mc
+   3776  if (!l1) goto L3887
+   3789  l1 = l1.getChildAt(0)
+   3793  if (!l1) goto L3887
+   3807  l1 = l1.getChildByName("w6")
+   3811  if (!l1) goto L3887
+   3824  l1 = l1.getChildAt(1)
+   3828  if (!l1) goto L3887
+   3853  l1.x = ((l29 + (56 * l14)) + ((l40 * -4000) * 2))
+   3860  l1.y = l23
+   3877  l1.scaleX = ((l31 - (112 * l14)) / 205)
+   3884  l1.scaleY = l14
+   3887  L3887:
+   3889  l1 = this
+   3897  l1 = l1.stats_mc
+   3901  if (!l1) goto L4019
+   3911  l1 = l1.bg_mc
+   3915  if (!l1) goto L4019
+   3928  l1 = l1.getChildAt(0)
+   3932  if (!l1) goto L4019
+   3946  l1 = l1.getChildByName("w6")
+   3950  if (!l1) goto L4019
+   3963  l1 = l1.getChildAt(2)
+   3967  if (!l1) goto L4019
+   3995  l1.x = (((l29 + l31) - (56 * l14)) + ((l40 * -4000) * 2))
+   4002  l1.y = l23
+   4009  l1.scaleX = l14
+   4016  l1.scaleY = l14
+   4019  L4019:
+   4021  l1 = this
+   4029  l1 = l1.stats_mc
+   4033  if (!l1) goto L4158
+   4043  l1 = l1.bg_mc
+   4047  if (!l1) goto L4158
+   4060  l1 = l1.getChildAt(0)
+   4064  if (!l1) goto L4158
+   4078  l1 = l1.getChildByName("w6")
+   4082  if (!l1) goto L4158
+   4095  l1 = l1.getChildAt(3)
+   4099  if (!l1) goto L4158
+   4118  l1.x = (l29 + ((l40 * -4000) * 2))
+   4131  l1.y = (l23 + (56 * l14))
+   4138  l1.scaleX = l14
+   4155  l1.scaleY = ((l25 - (112 * l14)) / 628)
+   4158  L4158:
+   4160  l1 = this
+   4168  l1 = l1.stats_mc
+   4172  if (!l1) goto L4306
+   4182  l1 = l1.bg_mc
+   4186  if (!l1) goto L4306
+   4199  l1 = l1.getChildAt(0)
+   4203  if (!l1) goto L4306
+   4217  l1 = l1.getChildByName("w6")
+   4221  if (!l1) goto L4306
+   4234  l1 = l1.getChildAt(4)
+   4238  if (!l1) goto L4306
+   4266  l1.x = (((l29 + l31) - (56 * l14)) + ((l40 * -4000) * 2))
+   4279  l1.y = (l23 + (56 * l14))
+   4286  l1.scaleX = l14
+   4303  l1.scaleY = ((l25 - (112 * l14)) / 628)
+   4306  L4306:
+   4308  l1 = this
+   4316  l1 = l1.stats_mc
+   4320  if (!l1) goto L4438
+   4330  l1 = l1.bg_mc
+   4334  if (!l1) goto L4438
+   4347  l1 = l1.getChildAt(0)
+   4351  if (!l1) goto L4438
+   4365  l1 = l1.getChildByName("w6")
+   4369  if (!l1) goto L4438
+   4382  l1 = l1.getChildAt(5)
+   4386  if (!l1) goto L4438
+   4405  l1.x = (l29 + ((l40 * -4000) * 2))
+   4421  l1.y = ((l23 + l25) - (56 * l14))
+   4428  l1.scaleX = l14
+   4435  l1.scaleY = l14
+   4438  L4438:
+   4440  l1 = this
+   4448  l1 = l1.stats_mc
+   4452  if (!l1) goto L4586
+   4462  l1 = l1.bg_mc
+   4466  if (!l1) goto L4586
+   4479  l1 = l1.getChildAt(0)
+   4483  if (!l1) goto L4586
+   4497  l1 = l1.getChildByName("w6")
+   4501  if (!l1) goto L4586
+   4514  l1 = l1.getChildAt(6)
+   4518  if (!l1) goto L4586
+   4543  l1.x = ((l29 + (56 * l14)) + ((l40 * -4000) * 2))
+   4559  l1.y = ((l23 + l25) - (56 * l14))
+   4576  l1.scaleX = ((l31 - (112 * l14)) / 205)
+   4583  l1.scaleY = l14
+   4586  L4586:
+   4588  l1 = this
+   4596  l1 = l1.stats_mc
+   4600  if (!l1) goto L4727
+   4610  l1 = l1.bg_mc
+   4614  if (!l1) goto L4727
+   4627  l1 = l1.getChildAt(0)
+   4631  if (!l1) goto L4727
+   4645  l1 = l1.getChildByName("w6")
+   4649  if (!l1) goto L4727
+   4662  l1 = l1.getChildAt(7)
+   4666  if (!l1) goto L4727
+   4694  l1.x = (((l29 + l31) - (56 * l14)) + ((l40 * -4000) * 2))
+   4710  l1.y = ((l23 + l25) - (56 * l14))
+   4717  l1.scaleX = l14
+   4724  l1.scaleY = l14
+   4727  L4727:
+   4729  l1 = this
+   4737  l1 = l1.stats_mc
+   4741  if (!l1) goto L4858
+   4751  l1 = l1.bg_mc
+   4755  if (!l1) goto L4858
+   4768  l1 = l1.getChildAt(0)
+   4772  if (!l1) goto L4858
+   4786  l1 = l1.getChildByName("w3")
+   4790  if (!l1) goto L4858
+   4803  l1 = l1.getChildAt(0)
+   4807  if (!l1) goto L4858
+   4815  l1.x = 0
+   4825  l1.y = (74 * l14)
+   4832  l1.scaleX = l14
+   4855  l1.scaleY = (((l13 - (26 * l14)) - (74 * l14)) / 956)
+   4858  L4858:
+   4860  l1 = this
+   4868  l1 = l1.stats_mc
+   4872  if (!l1) goto L4992
+   4882  l1 = l1.bg_mc
+   4886  if (!l1) goto L4992
+   4899  l1 = l1.getChildAt(0)
+   4903  if (!l1) goto L4992
+   4917  l1 = l1.getChildByName("w3")
+   4921  if (!l1) goto L4992
+   4934  l1 = l1.getChildAt(1)
+   4938  if (!l1) goto L4992
+   4949  l1.x = (l32 - l17)
+   4959  l1.y = (74 * l14)
+   4966  l1.scaleX = l14
+   4989  l1.scaleY = (((l13 - (26 * l14)) - (74 * l14)) / 956)
+   4992  L4992:
+   4995  l8 = 1
+   5023  l9 = Number(Number(int((((((l32 / l14) - 205) - 205) / 135) + (1 / 2)))))
+   5029  if (l8 !> l9) goto L5040
+   5036  goto L5043
+   5040  L5040:
+   5043  L5043:
+   5044  l46 = Number((Number(l8) ?: Number(l9)))
+   5067  l47 = Number(((((l32 / l14) - 205) - 205) / (l46 * 135)))
+   5071  l1 = this
+   5079  l1 = l1.stats_mc
+   5083  if (!l1) goto L5187
+   5093  l1 = l1.bg_mc
+   5097  if (!l1) goto L5187
+   5110  l1 = l1.getChildAt(0)
+   5114  if (!l1) goto L5187
+   5128  l1 = l1.getChildByName("w2")
+   5132  if (!l1) goto L5187
+   5145  l1 = l1.getChildAt(0)
+   5149  if (!l1) goto L5187
+   5157  l1.x = 0
+   5170  l1.y = (l13 - (26 * l14))
+   5177  l1.scaleX = l14
+   5184  l1.scaleY = l14
+   5187  L5187:
+   5189  l1 = this
+   5197  l1 = l1.stats_mc
+   5201  if (!l1) goto L5312
+   5211  l1 = l1.bg_mc
+   5215  if (!l1) goto L5312
+   5228  l1 = l1.getChildAt(0)
+   5232  if (!l1) goto L5312
+   5246  l1 = l1.getChildByName("w2")
+   5250  if (!l1) goto L5312
+   5263  l1 = l1.getChildAt(1)
+   5267  if (!l1) goto L5312
+   5282  l1.x = (l32 - (205 * l14))
+   5295  l1.y = (l13 - (26 * l14))
+   5302  l1.scaleX = l14
+   5309  l1.scaleY = l14
+   5312  L5312:
+   5315  l9 = 0
+   5320  l11 = 1
+   5328  l10 = Number((l46 - 0))
+   5334  if (l11 !< l10) goto L5345
+   5341  goto L5348
+   5345  L5345:
+   5348  L5348:
+   5349  l8 = Number((Number(l11) ?: Number(l10)))
+   5355  if (l9 !> l8) goto L5366
+   5362  goto L5369
+   5366  L5366:
+   5369  L5369:
+   5370  l48 = Number((Number(l9) ?: Number(l8)))
+   5374  l1 = this
+   5382  l1 = l1.stats_mc
+   5386  if (!l1) goto L5523
+   5396  l1 = l1.bg_mc
+   5400  if (!l1) goto L5523
+   5413  l1 = l1.getChildAt(0)
+   5417  if (!l1) goto L5523
+   5431  l1 = l1.getChildByName("w2")
+   5435  if (!l1) goto L5523
+   5448  l1 = l1.getChildAt(2)
+   5452  if (!l1) goto L5523
+   5490  l1.x = ((l48 * ((205 * l14) + ((0 * l14) * l47))) + (((1 - l48) * -4000) * 2))
+   5503  l1.y = (l13 - (26 * l14))
+   5513  l1.scaleX = (l14 * l47)
+   5520  l1.scaleY = l14
+   5523  L5523:
+   5526  l8 = 0
+   5531  l10 = 1
+   5539  l11 = Number((l46 - 1))
+   5545  if (l10 !< l11) goto L5556
+   5552  goto L5559
+   5556  L5556:
+   5559  L5559:
+   5560  l9 = Number((Number(l10) ?: Number(l11)))
+   5566  if (l8 !> l9) goto L5577
+   5573  goto L5580
+   5577  L5577:
+   5580  L5580:
+   5581  l49 = Number((Number(l8) ?: Number(l9)))
+   5585  l1 = this
+   5593  l1 = l1.stats_mc
+   5597  if (!l1) goto L5735
+   5607  l1 = l1.bg_mc
+   5611  if (!l1) goto L5735
+   5624  l1 = l1.getChildAt(0)
+   5628  if (!l1) goto L5735
+   5642  l1 = l1.getChildByName("w2")
+   5646  if (!l1) goto L5735
+   5659  l1 = l1.getChildAt(3)
+   5663  if (!l1) goto L5735
+   5702  l1.x = ((l49 * ((205 * l14) + ((135 * l14) * l47))) + (((1 - l49) * -4000) * 2))
+   5715  l1.y = (l13 - (26 * l14))
+   5725  l1.scaleX = (l14 * l47)
+   5732  l1.scaleY = l14
+   5735  L5735:
+   5738  l9 = 0
+   5743  l11 = 1
+   5751  l10 = Number((l46 - 2))
+   5757  if (l11 !< l10) goto L5768
+   5764  goto L5771
+   5768  L5768:
+   5771  L5771:
+   5772  l8 = Number((Number(l11) ?: Number(l10)))
+   5778  if (l9 !> l8) goto L5789
+   5785  goto L5792
+   5789  L5789:
+   5792  L5792:
+   5793  l50 = Number((Number(l9) ?: Number(l8)))
+   5797  l1 = this
+   5805  l1 = l1.stats_mc
+   5809  if (!l1) goto L5947
+   5819  l1 = l1.bg_mc
+   5823  if (!l1) goto L5947
+   5836  l1 = l1.getChildAt(0)
+   5840  if (!l1) goto L5947
+   5854  l1 = l1.getChildByName("w2")
+   5858  if (!l1) goto L5947
+   5871  l1 = l1.getChildAt(4)
+   5875  if (!l1) goto L5947
+   5914  l1.x = ((l50 * ((205 * l14) + ((270 * l14) * l47))) + (((1 - l50) * -4000) * 2))
+   5927  l1.y = (l13 - (26 * l14))
+   5937  l1.scaleX = (l14 * l47)
+   5944  l1.scaleY = l14
+   5947  L5947:
+   5950  l8 = 0
+   5955  l10 = 1
+   5963  l11 = Number((l46 - 3))
+   5969  if (l10 !< l11) goto L5980
+   5976  goto L5983
+   5980  L5980:
+   5983  L5983:
+   5984  l9 = Number((Number(l10) ?: Number(l11)))
+   5990  if (l8 !> l9) goto L6001
+   5997  goto L6004
+   6001  L6001:
+   6004  L6004:
+   6005  l51 = Number((Number(l8) ?: Number(l9)))
+   6009  l1 = this
+   6017  l1 = l1.stats_mc
+   6021  if (!l1) goto L6159
+   6031  l1 = l1.bg_mc
+   6035  if (!l1) goto L6159
+   6048  l1 = l1.getChildAt(0)
+   6052  if (!l1) goto L6159
+   6066  l1 = l1.getChildByName("w2")
+   6070  if (!l1) goto L6159
+   6083  l1 = l1.getChildAt(5)
+   6087  if (!l1) goto L6159
+   6126  l1.x = ((l51 * ((205 * l14) + ((405 * l14) * l47))) + (((1 - l51) * -4000) * 2))
+   6139  l1.y = (l13 - (26 * l14))
+   6149  l1.scaleX = (l14 * l47)
+   6156  l1.scaleY = l14
+   6159  L6159:
+   6162  l9 = 0
+   6167  l11 = 1
+   6175  l10 = Number((l46 - 4))
+   6181  if (l11 !< l10) goto L6192
+   6188  goto L6195
+   6192  L6192:
+   6195  L6195:
+   6196  l8 = Number((Number(l11) ?: Number(l10)))
+   6202  if (l9 !> l8) goto L6213
+   6209  goto L6216
+   6213  L6213:
+   6216  L6216:
+   6217  l52 = Number((Number(l9) ?: Number(l8)))
+   6221  l1 = this
+   6229  l1 = l1.stats_mc
+   6233  if (!l1) goto L6371
+   6243  l1 = l1.bg_mc
+   6247  if (!l1) goto L6371
+   6260  l1 = l1.getChildAt(0)
+   6264  if (!l1) goto L6371
+   6278  l1 = l1.getChildByName("w2")
+   6282  if (!l1) goto L6371
+   6295  l1 = l1.getChildAt(6)
+   6299  if (!l1) goto L6371
+   6338  l1.x = ((l52 * ((205 * l14) + ((540 * l14) * l47))) + (((1 - l52) * -4000) * 2))
+   6351  l1.y = (l13 - (26 * l14))
+   6361  l1.scaleX = (l14 * l47)
+   6368  l1.scaleY = l14
+   6371  L6371:
+   6374  l8 = 0
+   6379  l10 = 1
+   6387  l11 = Number((l46 - 5))
+   6393  if (l10 !< l11) goto L6404
+   6400  goto L6407
+   6404  L6404:
+   6407  L6407:
+   6408  l9 = Number((Number(l10) ?: Number(l11)))
+   6414  if (l8 !> l9) goto L6425
+   6421  goto L6428
+   6425  L6425:
+   6428  L6428:
+   6429  l53 = Number((Number(l8) ?: Number(l9)))
+   6433  l1 = this
+   6441  l1 = l1.stats_mc
+   6445  if (!l1) goto L6583
+   6455  l1 = l1.bg_mc
+   6459  if (!l1) goto L6583
+   6472  l1 = l1.getChildAt(0)
+   6476  if (!l1) goto L6583
+   6490  l1 = l1.getChildByName("w2")
+   6494  if (!l1) goto L6583
+   6507  l1 = l1.getChildAt(7)
+   6511  if (!l1) goto L6583
+   6550  l1.x = ((l53 * ((205 * l14) + ((675 * l14) * l47))) + (((1 - l53) * -4000) * 2))
+   6563  l1.y = (l13 - (26 * l14))
+   6573  l1.scaleX = (l14 * l47)
+   6580  l1.scaleY = l14
+   6583  L6583:
+   6586  l9 = 0
+   6591  l11 = 1
+   6599  l10 = Number((l46 - 6))
+   6605  if (l11 !< l10) goto L6616
+   6612  goto L6619
+   6616  L6616:
+   6619  L6619:
+   6620  l8 = Number((Number(l11) ?: Number(l10)))
+   6626  if (l9 !> l8) goto L6637
+   6633  goto L6640
+   6637  L6637:
+   6640  L6640:
+   6641  l54 = Number((Number(l9) ?: Number(l8)))
+   6645  l1 = this
+   6653  l1 = l1.stats_mc
+   6657  if (!l1) goto L6795
+   6667  l1 = l1.bg_mc
+   6671  if (!l1) goto L6795
+   6684  l1 = l1.getChildAt(0)
+   6688  if (!l1) goto L6795
+   6702  l1 = l1.getChildByName("w2")
+   6706  if (!l1) goto L6795
+   6719  l1 = l1.getChildAt(8)
+   6723  if (!l1) goto L6795
+   6762  l1.x = ((l54 * ((205 * l14) + ((810 * l14) * l47))) + (((1 - l54) * -4000) * 2))
+   6775  l1.y = (l13 - (26 * l14))
+   6785  l1.scaleX = (l14 * l47)
+   6792  l1.scaleY = l14
+   6795  L6795:
+   6798  l8 = 0
+   6803  l10 = 1
+   6811  l11 = Number((l46 - 7))
+   6817  if (l10 !< l11) goto L6828
+   6824  goto L6831
+   6828  L6828:
+   6831  L6831:
+   6832  l9 = Number((Number(l10) ?: Number(l11)))
+   6838  if (l8 !> l9) goto L6849
+   6845  goto L6852
+   6849  L6849:
+   6852  L6852:
+   6853  l55 = Number((Number(l8) ?: Number(l9)))
+   6857  l1 = this
+   6865  l1 = l1.stats_mc
+   6869  if (!l1) goto L7007
+   6879  l1 = l1.bg_mc
+   6883  if (!l1) goto L7007
+   6896  l1 = l1.getChildAt(0)
+   6900  if (!l1) goto L7007
+   6914  l1 = l1.getChildByName("w2")
+   6918  if (!l1) goto L7007
+   6931  l1 = l1.getChildAt(9)
+   6935  if (!l1) goto L7007
+   6974  l1.x = ((l55 * ((205 * l14) + ((945 * l14) * l47))) + (((1 - l55) * -4000) * 2))
+   6987  l1.y = (l13 - (26 * l14))
+   6997  l1.scaleX = (l14 * l47)
+   7004  l1.scaleY = l14
+   7007  L7007:
+   7010  l9 = 0
+   7015  l11 = 1
+   7023  l10 = Number((l46 - 8))
+   7029  if (l11 !< l10) goto L7040
+   7036  goto L7043
+   7040  L7040:
+   7043  L7043:
+   7044  l8 = Number((Number(l11) ?: Number(l10)))
+   7050  if (l9 !> l8) goto L7061
+   7057  goto L7064
+   7061  L7061:
+   7064  L7064:
+   7065  l56 = Number((Number(l9) ?: Number(l8)))
+   7069  l1 = this
+   7077  l1 = l1.stats_mc
+   7081  if (!l1) goto L7219
+   7091  l1 = l1.bg_mc
+   7095  if (!l1) goto L7219
+   7108  l1 = l1.getChildAt(0)
+   7112  if (!l1) goto L7219
+   7126  l1 = l1.getChildByName("w2")
+   7130  if (!l1) goto L7219
+   7143  l1 = l1.getChildAt(10)
+   7147  if (!l1) goto L7219
+   7186  l1.x = ((l56 * ((205 * l14) + ((1080 * l14) * l47))) + (((1 - l56) * -4000) * 2))
+   7199  l1.y = (l13 - (26 * l14))
+   7209  l1.scaleX = (l14 * l47)
+   7216  l1.scaleY = l14
+   7219  L7219:
+   7222  l8 = 0
+   7227  l10 = 1
+   7235  l11 = Number((l46 - 9))
+   7241  if (l10 !< l11) goto L7252
+   7248  goto L7255
+   7252  L7252:
+   7255  L7255:
+   7256  l9 = Number((Number(l10) ?: Number(l11)))
+   7262  if (l8 !> l9) goto L7273
+   7269  goto L7276
+   7273  L7273:
+   7276  L7276:
+   7277  l57 = Number((Number(l8) ?: Number(l9)))
+   7281  l1 = this
+   7289  l1 = l1.stats_mc
+   7293  if (!l1) goto L7431
+   7303  l1 = l1.bg_mc
+   7307  if (!l1) goto L7431
+   7320  l1 = l1.getChildAt(0)
+   7324  if (!l1) goto L7431
+   7338  l1 = l1.getChildByName("w2")
+   7342  if (!l1) goto L7431
+   7355  l1 = l1.getChildAt(11)
+   7359  if (!l1) goto L7431
+   7398  l1.x = ((l57 * ((205 * l14) + ((1215 * l14) * l47))) + (((1 - l57) * -4000) * 2))
+   7411  l1.y = (l13 - (26 * l14))
+   7421  l1.scaleX = (l14 * l47)
+   7428  l1.scaleY = l14
+   7431  L7431:
+   7434  l9 = 0
+   7439  l11 = 1
+   7447  l10 = Number((l46 - 10))
+   7453  if (l11 !< l10) goto L7464
+   7460  goto L7467
+   7464  L7464:
+   7467  L7467:
+   7468  l8 = Number((Number(l11) ?: Number(l10)))
+   7474  if (l9 !> l8) goto L7485
+   7481  goto L7488
+   7485  L7485:
+   7488  L7488:
+   7489  l58 = Number((Number(l9) ?: Number(l8)))
+   7493  l1 = this
+   7501  l1 = l1.stats_mc
+   7505  if (!l1) goto L7643
+   7515  l1 = l1.bg_mc
+   7519  if (!l1) goto L7643
+   7532  l1 = l1.getChildAt(0)
+   7536  if (!l1) goto L7643
+   7550  l1 = l1.getChildByName("w2")
+   7554  if (!l1) goto L7643
+   7567  l1 = l1.getChildAt(12)
+   7571  if (!l1) goto L7643
+   7610  l1.x = ((l58 * ((205 * l14) + ((1350 * l14) * l47))) + (((1 - l58) * -4000) * 2))
+   7623  l1.y = (l13 - (26 * l14))
+   7633  l1.scaleX = (l14 * l47)
+   7640  l1.scaleY = l14
+   7643  L7643:
+   7646  l8 = 0
+   7651  l10 = 1
+   7659  l11 = Number((l46 - 11))
+   7665  if (l10 !< l11) goto L7676
+   7672  goto L7679
+   7676  L7676:
+   7679  L7679:
+   7680  l9 = Number((Number(l10) ?: Number(l11)))
+   7686  if (l8 !> l9) goto L7697
+   7693  goto L7700
+   7697  L7697:
+   7700  L7700:
+   7701  l59 = Number((Number(l8) ?: Number(l9)))
+   7705  l1 = this
+   7713  l1 = l1.stats_mc
+   7717  if (!l1) goto L7855
+   7727  l1 = l1.bg_mc
+   7731  if (!l1) goto L7855
+   7744  l1 = l1.getChildAt(0)
+   7748  if (!l1) goto L7855
+   7762  l1 = l1.getChildByName("w2")
+   7766  if (!l1) goto L7855
+   7779  l1 = l1.getChildAt(13)
+   7783  if (!l1) goto L7855
+   7822  l1.x = ((l59 * ((205 * l14) + ((1485 * l14) * l47))) + (((1 - l59) * -4000) * 2))
+   7835  l1.y = (l13 - (26 * l14))
+   7845  l1.scaleX = (l14 * l47)
+   7852  l1.scaleY = l14
+   7855  L7855:
+   7858  l9 = 0
+   7863  l11 = 1
+   7871  l10 = Number((l46 - 12))
+   7877  if (l11 !< l10) goto L7888
+   7884  goto L7891
+   7888  L7888:
+   7891  L7891:
+   7892  l8 = Number((Number(l11) ?: Number(l10)))
+   7898  if (l9 !> l8) goto L7909
+   7905  goto L7912
+   7909  L7909:
+   7912  L7912:
+   7913  l60 = Number((Number(l9) ?: Number(l8)))
+   7917  l1 = this
+   7925  l1 = l1.stats_mc
+   7929  if (!l1) goto L8067
+   7939  l1 = l1.bg_mc
+   7943  if (!l1) goto L8067
+   7956  l1 = l1.getChildAt(0)
+   7960  if (!l1) goto L8067
+   7974  l1 = l1.getChildByName("w2")
+   7978  if (!l1) goto L8067
+   7991  l1 = l1.getChildAt(14)
+   7995  if (!l1) goto L8067
+   8034  l1.x = ((l60 * ((205 * l14) + ((1620 * l14) * l47))) + (((1 - l60) * -4000) * 2))
+   8047  l1.y = (l13 - (26 * l14))
+   8057  l1.scaleX = (l14 * l47)
+   8064  l1.scaleY = l14
+   8067  L8067:
+   8070  l8 = 0
+   8075  l10 = 1
+   8083  l11 = Number((l46 - 13))
+   8089  if (l10 !< l11) goto L8100
+   8096  goto L8103
+   8100  L8100:
+   8103  L8103:
+   8104  l9 = Number((Number(l10) ?: Number(l11)))
+   8110  if (l8 !> l9) goto L8121
+   8117  goto L8124
+   8121  L8121:
+   8124  L8124:
+   8125  l61 = Number((Number(l8) ?: Number(l9)))
+   8129  l1 = this
+   8137  l1 = l1.stats_mc
+   8141  if (!l1) goto L8279
+   8151  l1 = l1.bg_mc
+   8155  if (!l1) goto L8279
+   8168  l1 = l1.getChildAt(0)
+   8172  if (!l1) goto L8279
+   8186  l1 = l1.getChildByName("w2")
+   8190  if (!l1) goto L8279
+   8203  l1 = l1.getChildAt(15)
+   8207  if (!l1) goto L8279
+   8246  l1.x = ((l61 * ((205 * l14) + ((1755 * l14) * l47))) + (((1 - l61) * -4000) * 2))
+   8259  l1.y = (l13 - (26 * l14))
+   8269  l1.scaleX = (l14 * l47)
+   8276  l1.scaleY = l14
+   8279  L8279:
+   8282  l9 = 0
+   8287  l11 = 1
+   8295  l10 = Number((l46 - 14))
+   8301  if (l11 !< l10) goto L8312
+   8308  goto L8315
+   8312  L8312:
+   8315  L8315:
+   8316  l8 = Number((Number(l11) ?: Number(l10)))
+   8322  if (l9 !> l8) goto L8333
+   8329  goto L8336
+   8333  L8333:
+   8336  L8336:
+   8337  l62 = Number((Number(l9) ?: Number(l8)))
+   8341  l1 = this
+   8349  l1 = l1.stats_mc
+   8353  if (!l1) goto L8491
+   8363  l1 = l1.bg_mc
+   8367  if (!l1) goto L8491
+   8380  l1 = l1.getChildAt(0)
+   8384  if (!l1) goto L8491
+   8398  l1 = l1.getChildByName("w2")
+   8402  if (!l1) goto L8491
+   8415  l1 = l1.getChildAt(16)
+   8419  if (!l1) goto L8491
+   8458  l1.x = ((l62 * ((205 * l14) + ((1890 * l14) * l47))) + (((1 - l62) * -4000) * 2))
+   8471  l1.y = (l13 - (26 * l14))
+   8481  l1.scaleX = (l14 * l47)
+   8488  l1.scaleY = l14
+   8491  L8491:
+   8494  l8 = 0
+   8499  l10 = 1
+   8507  l11 = Number((l46 - 15))
+   8513  if (l10 !< l11) goto L8524
+   8520  goto L8527
+   8524  L8524:
+   8527  L8527:
+   8528  l9 = Number((Number(l10) ?: Number(l11)))
+   8534  if (l8 !> l9) goto L8545
+   8541  goto L8548
+   8545  L8545:
+   8548  L8548:
+   8549  l63 = Number((Number(l8) ?: Number(l9)))
+   8553  l1 = this
+   8561  l1 = l1.stats_mc
+   8565  if (!l1) goto L8703
+   8575  l1 = l1.bg_mc
+   8579  if (!l1) goto L8703
+   8592  l1 = l1.getChildAt(0)
+   8596  if (!l1) goto L8703
+   8610  l1 = l1.getChildByName("w2")
+   8614  if (!l1) goto L8703
+   8627  l1 = l1.getChildAt(17)
+   8631  if (!l1) goto L8703
+   8670  l1.x = ((l63 * ((205 * l14) + ((2025 * l14) * l47))) + (((1 - l63) * -4000) * 2))
+   8683  l1.y = (l13 - (26 * l14))
+   8693  l1.scaleX = (l14 * l47)
+   8700  l1.scaleY = l14
+   8703  L8703:
+   8706  l9 = 0
+   8711  l11 = 1
+   8719  l10 = Number((l46 - 16))
+   8725  if (l11 !< l10) goto L8736
+   8732  goto L8739
+   8736  L8736:
+   8739  L8739:
+   8740  l8 = Number((Number(l11) ?: Number(l10)))
+   8746  if (l9 !> l8) goto L8757
+   8753  goto L8760
+   8757  L8757:
+   8760  L8760:
+   8761  l64 = Number((Number(l9) ?: Number(l8)))
+   8765  l1 = this
+   8773  l1 = l1.stats_mc
+   8777  if (!l1) goto L8915
+   8787  l1 = l1.bg_mc
+   8791  if (!l1) goto L8915
+   8804  l1 = l1.getChildAt(0)
+   8808  if (!l1) goto L8915
+   8822  l1 = l1.getChildByName("w2")
+   8826  if (!l1) goto L8915
+   8839  l1 = l1.getChildAt(18)
+   8843  if (!l1) goto L8915
+   8882  l1.x = ((l64 * ((205 * l14) + ((2160 * l14) * l47))) + (((1 - l64) * -4000) * 2))
+   8895  l1.y = (l13 - (26 * l14))
+   8905  l1.scaleX = (l14 * l47)
+   8912  l1.scaleY = l14
+   8915  L8915:
+   8918  l8 = 0
+   8923  l10 = 1
+   8931  l11 = Number((l46 - 17))
+   8937  if (l10 !< l11) goto L8948
+   8944  goto L8951
+   8948  L8948:
+   8951  L8951:
+   8952  l9 = Number((Number(l10) ?: Number(l11)))
+   8958  if (l8 !> l9) goto L8969
+   8965  goto L8972
+   8969  L8969:
+   8972  L8972:
+   8973  l65 = Number((Number(l8) ?: Number(l9)))
+   8977  l1 = this
+   8985  l1 = l1.stats_mc
+   8989  if (!l1) goto L9127
+   8999  l1 = l1.bg_mc
+   9003  if (!l1) goto L9127
+   9016  l1 = l1.getChildAt(0)
+   9020  if (!l1) goto L9127
+   9034  l1 = l1.getChildByName("w2")
+   9038  if (!l1) goto L9127
+   9051  l1 = l1.getChildAt(19)
+   9055  if (!l1) goto L9127
+   9094  l1.x = ((l65 * ((205 * l14) + ((2295 * l14) * l47))) + (((1 - l65) * -4000) * 2))
+   9107  l1.y = (l13 - (26 * l14))
+   9117  l1.scaleX = (l14 * l47)
+   9124  l1.scaleY = l14
+   9127  L9127:
+   9130  l9 = 0
+   9135  l11 = 1
+   9143  l10 = Number((l46 - 18))
+   9149  if (l11 !< l10) goto L9160
+   9156  goto L9163
+   9160  L9160:
+   9163  L9163:
+   9164  l8 = Number((Number(l11) ?: Number(l10)))
+   9170  if (l9 !> l8) goto L9181
+   9177  goto L9184
+   9181  L9181:
+   9184  L9184:
+   9185  l66 = Number((Number(l9) ?: Number(l8)))
+   9189  l1 = this
+   9197  l1 = l1.stats_mc
+   9201  if (!l1) goto L9339
+   9211  l1 = l1.bg_mc
+   9215  if (!l1) goto L9339
+   9228  l1 = l1.getChildAt(0)
+   9232  if (!l1) goto L9339
+   9246  l1 = l1.getChildByName("w2")
+   9250  if (!l1) goto L9339
+   9263  l1 = l1.getChildAt(20)
+   9267  if (!l1) goto L9339
+   9306  l1.x = ((l66 * ((205 * l14) + ((2430 * l14) * l47))) + (((1 - l66) * -4000) * 2))
+   9319  l1.y = (l13 - (26 * l14))
+   9329  l1.scaleX = (l14 * l47)
+   9336  l1.scaleY = l14
+   9339  L9339:
+   9342  l8 = 0
+   9347  l10 = 1
+   9355  l11 = Number((l46 - 19))
+   9361  if (l10 !< l11) goto L9372
+   9368  goto L9375
+   9372  L9372:
+   9375  L9375:
+   9376  l9 = Number((Number(l10) ?: Number(l11)))
+   9382  if (l8 !> l9) goto L9393
+   9389  goto L9396
+   9393  L9393:
+   9396  L9396:
+   9397  l67 = Number((Number(l8) ?: Number(l9)))
+   9401  l1 = this
+   9409  l1 = l1.stats_mc
+   9413  if (!l1) goto L9551
+   9423  l1 = l1.bg_mc
+   9427  if (!l1) goto L9551
+   9440  l1 = l1.getChildAt(0)
+   9444  if (!l1) goto L9551
+   9458  l1 = l1.getChildByName("w2")
+   9462  if (!l1) goto L9551
+   9475  l1 = l1.getChildAt(21)
+   9479  if (!l1) goto L9551
+   9518  l1.x = ((l67 * ((205 * l14) + ((2565 * l14) * l47))) + (((1 - l67) * -4000) * 2))
+   9531  l1.y = (l13 - (26 * l14))
+   9541  l1.scaleX = (l14 * l47)
+   9548  l1.scaleY = l14
+   9551  L9551:
+   9553  l1 = this
+   9561  l1 = l1.stats_mc
+   9565  if (!l1) goto L9663
+   9575  l1 = l1.bg_mc
+   9579  if (!l1) goto L9663
+   9592  l1 = l1.getChildAt(0)
+   9596  if (!l1) goto L9663
+   9610  l1 = l1.getChildByName("w1")
+   9614  if (!l1) goto L9663
+   9627  l1 = l1.getChildAt(0)
+   9631  if (!l1) goto L9663
+   9639  l1.x = 0
+   9646  l1.y = 0
+   9653  l1.scaleX = l14
+   9660  l1.scaleY = l14
+   9663  L9663:
+   9665  l1 = this
+   9673  l1 = l1.stats_mc
+   9677  if (!l1) goto L9782
+   9687  l1 = l1.bg_mc
+   9691  if (!l1) goto L9782
+   9704  l1 = l1.getChildAt(0)
+   9708  if (!l1) goto L9782
+   9722  l1 = l1.getChildByName("w1")
+   9726  if (!l1) goto L9782
+   9739  l1 = l1.getChildAt(2)
+   9743  if (!l1) goto L9782
+   9758  l1.x = (l32 - (205 * l14))
+   9765  l1.y = 0
+   9772  l1.scaleX = l14
+   9779  l1.scaleY = l14
+   9782  L9782:
+   9784  l1 = this
+   9792  l1 = l1.stats_mc
+   9796  if (!l1) goto L9927
+   9806  l1 = l1.bg_mc
+   9810  if (!l1) goto L9927
+   9823  l1 = l1.getChildAt(0)
+   9827  if (!l1) goto L9927
+   9841  l1 = l1.getChildByName("w1")
+   9845  if (!l1) goto L9927
+   9858  l1 = l1.getChildAt(4)
+   9862  if (!l1) goto L9927
+   9900  l1.x = ((l48 * ((205 * l14) + ((0 * l14) * l47))) + (((1 - l48) * -4000) * 2))
+   9907  l1.y = 0
+   9917  l1.scaleX = (l14 * l47)
+   9924  l1.scaleY = l14
+   9927  L9927:
+   9929  l1 = this
+   9937  l1 = l1.stats_mc
+   9941  if (!l1) goto L10073
+   9951  l1 = l1.bg_mc
+   9955  if (!l1) goto L10073
+   9968  l1 = l1.getChildAt(0)
+   9972  if (!l1) goto L10073
+   9986  l1 = l1.getChildByName("w1")
+   9990  if (!l1) goto L10073
+  10003  l1 = l1.getChildAt(5)
+  10007  if (!l1) goto L10073
+  10046  l1.x = ((l49 * ((205 * l14) + ((135 * l14) * l47))) + (((1 - l49) * -4000) * 2))
+  10053  l1.y = 0
+  10063  l1.scaleX = (l14 * l47)
+  10070  l1.scaleY = l14
+  10073  L10073:
+  10075  l1 = this
+  10083  l1 = l1.stats_mc
+  10087  if (!l1) goto L10219
+  10097  l1 = l1.bg_mc
+  10101  if (!l1) goto L10219
+  10114  l1 = l1.getChildAt(0)
+  10118  if (!l1) goto L10219
+  10132  l1 = l1.getChildByName("w1")
+  10136  if (!l1) goto L10219
+  10149  l1 = l1.getChildAt(6)
+  10153  if (!l1) goto L10219
+  10192  l1.x = ((l50 * ((205 * l14) + ((270 * l14) * l47))) + (((1 - l50) * -4000) * 2))
+  10199  l1.y = 0
+  10209  l1.scaleX = (l14 * l47)
+  10216  l1.scaleY = l14
+  10219  L10219:
+  10221  l1 = this
+  10229  l1 = l1.stats_mc
+  10233  if (!l1) goto L10365
+  10243  l1 = l1.bg_mc
+  10247  if (!l1) goto L10365
+  10260  l1 = l1.getChildAt(0)
+  10264  if (!l1) goto L10365
+  10278  l1 = l1.getChildByName("w1")
+  10282  if (!l1) goto L10365
+  10295  l1 = l1.getChildAt(7)
+  10299  if (!l1) goto L10365
+  10338  l1.x = ((l51 * ((205 * l14) + ((405 * l14) * l47))) + (((1 - l51) * -4000) * 2))
+  10345  l1.y = 0
+  10355  l1.scaleX = (l14 * l47)
+  10362  l1.scaleY = l14
+  10365  L10365:
+  10367  l1 = this
+  10375  l1 = l1.stats_mc
+  10379  if (!l1) goto L10511
+  10389  l1 = l1.bg_mc
+  10393  if (!l1) goto L10511
+  10406  l1 = l1.getChildAt(0)
+  10410  if (!l1) goto L10511
+  10424  l1 = l1.getChildByName("w1")
+  10428  if (!l1) goto L10511
+  10441  l1 = l1.getChildAt(8)
+  10445  if (!l1) goto L10511
+  10484  l1.x = ((l52 * ((205 * l14) + ((540 * l14) * l47))) + (((1 - l52) * -4000) * 2))
+  10491  l1.y = 0
+  10501  l1.scaleX = (l14 * l47)
+  10508  l1.scaleY = l14
+  10511  L10511:
+  10513  l1 = this
+  10521  l1 = l1.stats_mc
+  10525  if (!l1) goto L10657
+  10535  l1 = l1.bg_mc
+  10539  if (!l1) goto L10657
+  10552  l1 = l1.getChildAt(0)
+  10556  if (!l1) goto L10657
+  10570  l1 = l1.getChildByName("w1")
+  10574  if (!l1) goto L10657
+  10587  l1 = l1.getChildAt(9)
+  10591  if (!l1) goto L10657
+  10630  l1.x = ((l53 * ((205 * l14) + ((675 * l14) * l47))) + (((1 - l53) * -4000) * 2))
+  10637  l1.y = 0
+  10647  l1.scaleX = (l14 * l47)
+  10654  l1.scaleY = l14
+  10657  L10657:
+  10659  l1 = this
+  10667  l1 = l1.stats_mc
+  10671  if (!l1) goto L10803
+  10681  l1 = l1.bg_mc
+  10685  if (!l1) goto L10803
+  10698  l1 = l1.getChildAt(0)
+  10702  if (!l1) goto L10803
+  10716  l1 = l1.getChildByName("w1")
+  10720  if (!l1) goto L10803
+  10733  l1 = l1.getChildAt(10)
+  10737  if (!l1) goto L10803
+  10776  l1.x = ((l54 * ((205 * l14) + ((810 * l14) * l47))) + (((1 - l54) * -4000) * 2))
+  10783  l1.y = 0
+  10793  l1.scaleX = (l14 * l47)
+  10800  l1.scaleY = l14
+  10803  L10803:
+  10805  l1 = this
+  10813  l1 = l1.stats_mc
+  10817  if (!l1) goto L10949
+  10827  l1 = l1.bg_mc
+  10831  if (!l1) goto L10949
+  10844  l1 = l1.getChildAt(0)
+  10848  if (!l1) goto L10949
+  10862  l1 = l1.getChildByName("w1")
+  10866  if (!l1) goto L10949
+  10879  l1 = l1.getChildAt(11)
+  10883  if (!l1) goto L10949
+  10922  l1.x = ((l55 * ((205 * l14) + ((945 * l14) * l47))) + (((1 - l55) * -4000) * 2))
+  10929  l1.y = 0
+  10939  l1.scaleX = (l14 * l47)
+  10946  l1.scaleY = l14
+  10949  L10949:
+  10951  l1 = this
+  10959  l1 = l1.stats_mc
+  10963  if (!l1) goto L11095
+  10973  l1 = l1.bg_mc
+  10977  if (!l1) goto L11095
+  10990  l1 = l1.getChildAt(0)
+  10994  if (!l1) goto L11095
+  11008  l1 = l1.getChildByName("w1")
+  11012  if (!l1) goto L11095
+  11025  l1 = l1.getChildAt(12)
+  11029  if (!l1) goto L11095
+  11068  l1.x = ((l56 * ((205 * l14) + ((1080 * l14) * l47))) + (((1 - l56) * -4000) * 2))
+  11075  l1.y = 0
+  11085  l1.scaleX = (l14 * l47)
+  11092  l1.scaleY = l14
+  11095  L11095:
+  11097  l1 = this
+  11105  l1 = l1.stats_mc
+  11109  if (!l1) goto L11241
+  11119  l1 = l1.bg_mc
+  11123  if (!l1) goto L11241
+  11136  l1 = l1.getChildAt(0)
+  11140  if (!l1) goto L11241
+  11154  l1 = l1.getChildByName("w1")
+  11158  if (!l1) goto L11241
+  11171  l1 = l1.getChildAt(13)
+  11175  if (!l1) goto L11241
+  11214  l1.x = ((l57 * ((205 * l14) + ((1215 * l14) * l47))) + (((1 - l57) * -4000) * 2))
+  11221  l1.y = 0
+  11231  l1.scaleX = (l14 * l47)
+  11238  l1.scaleY = l14
+  11241  L11241:
+  11243  l1 = this
+  11251  l1 = l1.stats_mc
+  11255  if (!l1) goto L11387
+  11265  l1 = l1.bg_mc
+  11269  if (!l1) goto L11387
+  11282  l1 = l1.getChildAt(0)
+  11286  if (!l1) goto L11387
+  11300  l1 = l1.getChildByName("w1")
+  11304  if (!l1) goto L11387
+  11317  l1 = l1.getChildAt(14)
+  11321  if (!l1) goto L11387
+  11360  l1.x = ((l58 * ((205 * l14) + ((1350 * l14) * l47))) + (((1 - l58) * -4000) * 2))
+  11367  l1.y = 0
+  11377  l1.scaleX = (l14 * l47)
+  11384  l1.scaleY = l14
+  11387  L11387:
+  11389  l1 = this
+  11397  l1 = l1.stats_mc
+  11401  if (!l1) goto L11533
+  11411  l1 = l1.bg_mc
+  11415  if (!l1) goto L11533
+  11428  l1 = l1.getChildAt(0)
+  11432  if (!l1) goto L11533
+  11446  l1 = l1.getChildByName("w1")
+  11450  if (!l1) goto L11533
+  11463  l1 = l1.getChildAt(15)
+  11467  if (!l1) goto L11533
+  11506  l1.x = ((l59 * ((205 * l14) + ((1485 * l14) * l47))) + (((1 - l59) * -4000) * 2))
+  11513  l1.y = 0
+  11523  l1.scaleX = (l14 * l47)
+  11530  l1.scaleY = l14
+  11533  L11533:
+  11535  l1 = this
+  11543  l1 = l1.stats_mc
+  11547  if (!l1) goto L11679
+  11557  l1 = l1.bg_mc
+  11561  if (!l1) goto L11679
+  11574  l1 = l1.getChildAt(0)
+  11578  if (!l1) goto L11679
+  11592  l1 = l1.getChildByName("w1")
+  11596  if (!l1) goto L11679
+  11609  l1 = l1.getChildAt(16)
+  11613  if (!l1) goto L11679
+  11652  l1.x = ((l60 * ((205 * l14) + ((1620 * l14) * l47))) + (((1 - l60) * -4000) * 2))
+  11659  l1.y = 0
+  11669  l1.scaleX = (l14 * l47)
+  11676  l1.scaleY = l14
+  11679  L11679:
+  11681  l1 = this
+  11689  l1 = l1.stats_mc
+  11693  if (!l1) goto L11825
+  11703  l1 = l1.bg_mc
+  11707  if (!l1) goto L11825
+  11720  l1 = l1.getChildAt(0)
+  11724  if (!l1) goto L11825
+  11738  l1 = l1.getChildByName("w1")
+  11742  if (!l1) goto L11825
+  11755  l1 = l1.getChildAt(17)
+  11759  if (!l1) goto L11825
+  11798  l1.x = ((l61 * ((205 * l14) + ((1755 * l14) * l47))) + (((1 - l61) * -4000) * 2))
+  11805  l1.y = 0
+  11815  l1.scaleX = (l14 * l47)
+  11822  l1.scaleY = l14
+  11825  L11825:
+  11827  l1 = this
+  11835  l1 = l1.stats_mc
+  11839  if (!l1) goto L11971
+  11849  l1 = l1.bg_mc
+  11853  if (!l1) goto L11971
+  11866  l1 = l1.getChildAt(0)
+  11870  if (!l1) goto L11971
+  11884  l1 = l1.getChildByName("w1")
+  11888  if (!l1) goto L11971
+  11901  l1 = l1.getChildAt(18)
+  11905  if (!l1) goto L11971
+  11944  l1.x = ((l62 * ((205 * l14) + ((1890 * l14) * l47))) + (((1 - l62) * -4000) * 2))
+  11951  l1.y = 0
+  11961  l1.scaleX = (l14 * l47)
+  11968  l1.scaleY = l14
+  11971  L11971:
+  11973  l1 = this
+  11981  l1 = l1.stats_mc
+  11985  if (!l1) goto L12117
+  11995  l1 = l1.bg_mc
+  11999  if (!l1) goto L12117
+  12012  l1 = l1.getChildAt(0)
+  12016  if (!l1) goto L12117
+  12030  l1 = l1.getChildByName("w1")
+  12034  if (!l1) goto L12117
+  12047  l1 = l1.getChildAt(19)
+  12051  if (!l1) goto L12117
+  12090  l1.x = ((l63 * ((205 * l14) + ((2025 * l14) * l47))) + (((1 - l63) * -4000) * 2))
+  12097  l1.y = 0
+  12107  l1.scaleX = (l14 * l47)
+  12114  l1.scaleY = l14
+  12117  L12117:
+  12119  l1 = this
+  12127  l1 = l1.stats_mc
+  12131  if (!l1) goto L12263
+  12141  l1 = l1.bg_mc
+  12145  if (!l1) goto L12263
+  12158  l1 = l1.getChildAt(0)
+  12162  if (!l1) goto L12263
+  12176  l1 = l1.getChildByName("w1")
+  12180  if (!l1) goto L12263
+  12193  l1 = l1.getChildAt(20)
+  12197  if (!l1) goto L12263
+  12236  l1.x = ((l64 * ((205 * l14) + ((2160 * l14) * l47))) + (((1 - l64) * -4000) * 2))
+  12243  l1.y = 0
+  12253  l1.scaleX = (l14 * l47)
+  12260  l1.scaleY = l14
+  12263  L12263:
+  12265  l1 = this
+  12273  l1 = l1.stats_mc
+  12277  if (!l1) goto L12409
+  12287  l1 = l1.bg_mc
+  12291  if (!l1) goto L12409
+  12304  l1 = l1.getChildAt(0)
+  12308  if (!l1) goto L12409
+  12322  l1 = l1.getChildByName("w1")
+  12326  if (!l1) goto L12409
+  12339  l1 = l1.getChildAt(21)
+  12343  if (!l1) goto L12409
+  12382  l1.x = ((l65 * ((205 * l14) + ((2295 * l14) * l47))) + (((1 - l65) * -4000) * 2))
+  12389  l1.y = 0
+  12399  l1.scaleX = (l14 * l47)
+  12406  l1.scaleY = l14
+  12409  L12409:
+  12411  l1 = this
+  12419  l1 = l1.stats_mc
+  12423  if (!l1) goto L12555
+  12433  l1 = l1.bg_mc
+  12437  if (!l1) goto L12555
+  12450  l1 = l1.getChildAt(0)
+  12454  if (!l1) goto L12555
+  12468  l1 = l1.getChildByName("w1")
+  12472  if (!l1) goto L12555
+  12485  l1 = l1.getChildAt(22)
+  12489  if (!l1) goto L12555
+  12528  l1.x = ((l66 * ((205 * l14) + ((2430 * l14) * l47))) + (((1 - l66) * -4000) * 2))
+  12535  l1.y = 0
+  12545  l1.scaleX = (l14 * l47)
+  12552  l1.scaleY = l14
+  12555  L12555:
+  12557  l1 = this
+  12565  l1 = l1.stats_mc
+  12569  if (!l1) goto L12701
+  12579  l1 = l1.bg_mc
+  12583  if (!l1) goto L12701
+  12596  l1 = l1.getChildAt(0)
+  12600  if (!l1) goto L12701
+  12614  l1 = l1.getChildByName("w1")
+  12618  if (!l1) goto L12701
+  12631  l1 = l1.getChildAt(23)
+  12635  if (!l1) goto L12701
+  12674  l1.x = ((l67 * ((205 * l14) + ((2565 * l14) * l47))) + (((1 - l67) * -4000) * 2))
+  12681  l1.y = 0
+  12691  l1.scaleX = (l14 * l47)
+  12698  l1.scaleY = l14
+  12701  L12701:
+  12703  l1 = this
+  12711  l1 = l1.stats_mc
+  12715  if (!l1) goto L12816
+  12725  l1 = l1.bg_mc
+  12729  if (!l1) goto L12816
+  12742  l1 = l1.getChildAt(0)
+  12746  if (!l1) goto L12816
+  12760  l1 = l1.getChildByName("w1")
+  12764  if (!l1) goto L12816
+  12777  l1 = l1.getChildAt(1)
+  12781  if (!l1) goto L12816
+  12789  l1.x = 0
+  12799  l1.y = (50 * l14)
+  12806  l1.scaleX = l14
+  12813  l1.scaleY = l14
+  12816  L12816:
+  12818  l1 = this
+  12826  l1 = l1.stats_mc
+  12830  if (!l1) goto L12937
+  12840  l1 = l1.bg_mc
+  12844  if (!l1) goto L12937
+  12857  l1 = l1.getChildAt(0)
+  12861  if (!l1) goto L12937
+  12875  l1 = l1.getChildByName("w1")
+  12879  if (!l1) goto L12937
+  12892  l1 = l1.getChildAt(3)
+  12896  if (!l1) goto L12937
+  12910  l1.x = (l32 - (58 * l14))
+  12920  l1.y = (50 * l14)
+  12927  l1.scaleX = l14
+  12934  l1.scaleY = l14
+  12937  L12937:
+  12948  l68 = Number((l14 * (500 / 1000)))
+  12952  l1 = this
+  12960  l1 = l1.stats_mc
+  12964  if (!l1) goto L13062
+  12974  l1 = l1.bg_mc
+  12978  if (!l1) goto L13062
+  12991  l1 = l1.getChildAt(0)
+  12995  if (!l1) goto L13062
+  13009  l1 = l1.getChildByName("w4")
+  13013  if (!l1) goto L13062
+  13026  l1 = l1.getChildAt(0)
+  13030  if (!l1) goto L13062
+  13038  l1.x = l28
+  13045  l1.y = l21
+  13052  l1.scaleX = l68
+  13059  l1.scaleY = l68
+  13062  L13062:
+  13064  l1 = this
+  13072  l1 = l1.stats_mc
+  13076  if (!l1) goto L13190
+  13086  l1 = l1.bg_mc
+  13090  if (!l1) goto L13190
+  13103  l1 = l1.getChildAt(0)
+  13107  if (!l1) goto L13190
+  13121  l1 = l1.getChildByName("w4")
+  13125  if (!l1) goto L13190
+  13138  l1 = l1.getChildAt(1)
+  13142  if (!l1) goto L13190
+  13156  l1.x = (l28 + (48 * l68))
+  13163  l1.y = l21
+  13180  l1.scaleX = ((l27 - (96 * l68)) / 928)
+  13187  l1.scaleY = l68
+  13190  L13190:
+  13192  l1 = this
+  13200  l1 = l1.stats_mc
+  13204  if (!l1) goto L13311
+  13214  l1 = l1.bg_mc
+  13218  if (!l1) goto L13311
+  13231  l1 = l1.getChildAt(0)
+  13235  if (!l1) goto L13311
+  13249  l1 = l1.getChildByName("w4")
+  13253  if (!l1) goto L13311
+  13266  l1 = l1.getChildAt(2)
+  13270  if (!l1) goto L13311
+  13287  l1.x = ((l28 + l27) - (48 * l68))
+  13294  l1.y = l21
+  13301  l1.scaleX = l68
+  13308  l1.scaleY = l68
+  13311  L13311:
+  13313  l1 = this
+  13321  l1 = l1.stats_mc
+  13325  if (!l1) goto L13439
+  13335  l1 = l1.bg_mc
+  13339  if (!l1) goto L13439
+  13352  l1 = l1.getChildAt(0)
+  13356  if (!l1) goto L13439
+  13370  l1 = l1.getChildByName("w4")
+  13374  if (!l1) goto L13439
+  13387  l1 = l1.getChildAt(3)
+  13391  if (!l1) goto L13439
+  13399  l1.x = l28
+  13412  l1.y = (l21 + (48 * l68))
+  13419  l1.scaleX = l68
+  13436  l1.scaleY = ((l18 - (96 * l68)) / 138)
+  13439  L13439:
+  13441  l1 = this
+  13449  l1 = l1.stats_mc
+  13453  if (!l1) goto L13583
+  13463  l1 = l1.bg_mc
+  13467  if (!l1) goto L13583
+  13480  l1 = l1.getChildAt(0)
+  13484  if (!l1) goto L13583
+  13498  l1 = l1.getChildByName("w4")
+  13502  if (!l1) goto L13583
+  13515  l1 = l1.getChildAt(4)
+  13519  if (!l1) goto L13583
+  13533  l1.x = (l28 + (48 * l68))
+  13546  l1.y = (l21 + (48 * l68))
+  13563  l1.scaleX = ((l27 - (96 * l68)) / 928)
+  13580  l1.scaleY = ((l18 - (96 * l68)) / 138)
+  13583  L13583:
+  13585  l1 = this
+  13593  l1 = l1.stats_mc
+  13597  if (!l1) goto L13720
+  13607  l1 = l1.bg_mc
+  13611  if (!l1) goto L13720
+  13624  l1 = l1.getChildAt(0)
+  13628  if (!l1) goto L13720
+  13642  l1 = l1.getChildByName("w4")
+  13646  if (!l1) goto L13720
+  13659  l1 = l1.getChildAt(5)
+  13663  if (!l1) goto L13720
+  13680  l1.x = ((l28 + l27) - (48 * l68))
+  13693  l1.y = (l21 + (48 * l68))
+  13700  l1.scaleX = l68
+  13717  l1.scaleY = ((l18 - (96 * l68)) / 138)
+  13720  L13720:
+  13722  l1 = this
+  13730  l1 = l1.stats_mc
+  13734  if (!l1) goto L13841
+  13744  l1 = l1.bg_mc
+  13748  if (!l1) goto L13841
+  13761  l1 = l1.getChildAt(0)
+  13765  if (!l1) goto L13841
+  13779  l1 = l1.getChildByName("w4")
+  13783  if (!l1) goto L13841
+  13796  l1 = l1.getChildAt(6)
+  13800  if (!l1) goto L13841
+  13808  l1.x = l28
+  13824  l1.y = ((l21 + l18) - (48 * l68))
+  13831  l1.scaleX = l68
+  13838  l1.scaleY = l68
+  13841  L13841:
+  13843  l1 = this
+  13851  l1 = l1.stats_mc
+  13855  if (!l1) goto L13978
+  13865  l1 = l1.bg_mc
+  13869  if (!l1) goto L13978
+  13882  l1 = l1.getChildAt(0)
+  13886  if (!l1) goto L13978
+  13900  l1 = l1.getChildByName("w4")
+  13904  if (!l1) goto L13978
+  13917  l1 = l1.getChildAt(7)
+  13921  if (!l1) goto L13978
+  13935  l1.x = (l28 + (48 * l68))
+  13951  l1.y = ((l21 + l18) - (48 * l68))
+  13968  l1.scaleX = ((l27 - (96 * l68)) / 928)
+  13975  l1.scaleY = l68
+  13978  L13978:
+  13980  l1 = this
+  13988  l1 = l1.stats_mc
+  13992  if (!l1) goto L14108
+  14002  l1 = l1.bg_mc
+  14006  if (!l1) goto L14108
+  14019  l1 = l1.getChildAt(0)
+  14023  if (!l1) goto L14108
+  14037  l1 = l1.getChildByName("w4")
+  14041  if (!l1) goto L14108
+  14054  l1 = l1.getChildAt(8)
+  14058  if (!l1) goto L14108
+  14075  l1.x = ((l28 + l27) - (48 * l68))
+  14091  l1.y = ((l21 + l18) - (48 * l68))
+  14098  l1.scaleX = l68
+  14105  l1.scaleY = l68
+  14108  L14108:
+  14117  l69 = Number((l14 * (9 / 10)))
+  14128  l70 = Number((l14 * (85 / 100)))
+  14143  l71 = Number(((340 * l69) + (37 * l14)))
+  14157  l72 = Number(((56 * l69) + (31 * l14)))
+  14174  l73 = Number(((l29 + (l31 / 2)) - (l71 / 2)))
+  14178  l1 = this
+  14186  l1 = l1.stats_mc
+  14190  if (!l1) goto L14299
+  14200  l1 = l1.bg_mc
+  14204  if (!l1) goto L14299
+  14217  l1 = l1.getChildAt(0)
+  14221  if (!l1) goto L14299
+  14235  l1 = l1.getChildByName("w9")
+  14239  if (!l1) goto L14299
+  14252  l1 = l1.getChildAt(0)
+  14256  if (!l1) goto L14299
+  14275  l1.x = (l73 + ((l40 * -4000) * 2))
+  14282  l1.y = l21
+  14289  l1.scaleX = l68
+  14296  l1.scaleY = l68
+  14299  L14299:
+  14301  l1 = this
+  14309  l1 = l1.stats_mc
+  14313  if (!l1) goto L14438
+  14323  l1 = l1.bg_mc
+  14327  if (!l1) goto L14438
+  14340  l1 = l1.getChildAt(0)
+  14344  if (!l1) goto L14438
+  14358  l1 = l1.getChildByName("w9")
+  14362  if (!l1) goto L14438
+  14375  l1 = l1.getChildAt(1)
+  14379  if (!l1) goto L14438
+  14404  l1.x = ((l73 + ((l40 * -4000) * 2)) + (48 * l68))
+  14411  l1.y = l21
+  14428  l1.scaleX = ((l71 - (96 * l68)) / 928)
+  14435  l1.scaleY = l68
+  14438  L14438:
+  14440  l1 = this
+  14448  l1 = l1.stats_mc
+  14452  if (!l1) goto L14570
+  14462  l1 = l1.bg_mc
+  14466  if (!l1) goto L14570
+  14479  l1 = l1.getChildAt(0)
+  14483  if (!l1) goto L14570
+  14497  l1 = l1.getChildByName("w9")
+  14501  if (!l1) goto L14570
+  14514  l1 = l1.getChildAt(2)
+  14518  if (!l1) goto L14570
+  14546  l1.x = (((l73 + ((l40 * -4000) * 2)) + l71) - (48 * l68))
+  14553  l1.y = l21
+  14560  l1.scaleX = l68
+  14567  l1.scaleY = l68
+  14570  L14570:
+  14572  l1 = this
+  14580  l1 = l1.stats_mc
+  14584  if (!l1) goto L14709
+  14594  l1 = l1.bg_mc
+  14598  if (!l1) goto L14709
+  14611  l1 = l1.getChildAt(0)
+  14615  if (!l1) goto L14709
+  14629  l1 = l1.getChildByName("w9")
+  14633  if (!l1) goto L14709
+  14646  l1 = l1.getChildAt(3)
+  14650  if (!l1) goto L14709
+  14669  l1.x = (l73 + ((l40 * -4000) * 2))
+  14682  l1.y = (l21 + (48 * l68))
+  14689  l1.scaleX = l68
+  14706  l1.scaleY = ((l72 - (96 * l68)) / 138)
+  14709  L14709:
+  14711  l1 = this
+  14719  l1 = l1.stats_mc
+  14723  if (!l1) goto L14864
+  14733  l1 = l1.bg_mc
+  14737  if (!l1) goto L14864
+  14750  l1 = l1.getChildAt(0)
+  14754  if (!l1) goto L14864
+  14768  l1 = l1.getChildByName("w9")
+  14772  if (!l1) goto L14864
+  14785  l1 = l1.getChildAt(4)
+  14789  if (!l1) goto L14864
+  14814  l1.x = ((l73 + ((l40 * -4000) * 2)) + (48 * l68))
+  14827  l1.y = (l21 + (48 * l68))
+  14844  l1.scaleX = ((l71 - (96 * l68)) / 928)
+  14861  l1.scaleY = ((l72 - (96 * l68)) / 138)
+  14864  L14864:
+  14866  l1 = this
+  14874  l1 = l1.stats_mc
+  14878  if (!l1) goto L15012
+  14888  l1 = l1.bg_mc
+  14892  if (!l1) goto L15012
+  14905  l1 = l1.getChildAt(0)
+  14909  if (!l1) goto L15012
+  14923  l1 = l1.getChildByName("w9")
+  14927  if (!l1) goto L15012
+  14940  l1 = l1.getChildAt(5)
+  14944  if (!l1) goto L15012
+  14972  l1.x = (((l73 + ((l40 * -4000) * 2)) + l71) - (48 * l68))
+  14985  l1.y = (l21 + (48 * l68))
+  14992  l1.scaleX = l68
+  15009  l1.scaleY = ((l72 - (96 * l68)) / 138)
+  15012  L15012:
+  15014  l1 = this
+  15022  l1 = l1.stats_mc
+  15026  if (!l1) goto L15144
+  15036  l1 = l1.bg_mc
+  15040  if (!l1) goto L15144
+  15053  l1 = l1.getChildAt(0)
+  15057  if (!l1) goto L15144
+  15071  l1 = l1.getChildByName("w9")
+  15075  if (!l1) goto L15144
+  15088  l1 = l1.getChildAt(6)
+  15092  if (!l1) goto L15144
+  15111  l1.x = (l73 + ((l40 * -4000) * 2))
+  15127  l1.y = ((l21 + l72) - (48 * l68))
+  15134  l1.scaleX = l68
+  15141  l1.scaleY = l68
+  15144  L15144:
+  15146  l1 = this
+  15154  l1 = l1.stats_mc
+  15158  if (!l1) goto L15292
+  15168  l1 = l1.bg_mc
+  15172  if (!l1) goto L15292
+  15185  l1 = l1.getChildAt(0)
+  15189  if (!l1) goto L15292
+  15203  l1 = l1.getChildByName("w9")
+  15207  if (!l1) goto L15292
+  15220  l1 = l1.getChildAt(7)
+  15224  if (!l1) goto L15292
+  15249  l1.x = ((l73 + ((l40 * -4000) * 2)) + (48 * l68))
+  15265  l1.y = ((l21 + l72) - (48 * l68))
+  15282  l1.scaleX = ((l71 - (96 * l68)) / 928)
+  15289  l1.scaleY = l68
+  15292  L15292:
+  15294  l1 = this
+  15302  l1 = l1.stats_mc
+  15306  if (!l1) goto L15433
+  15316  l1 = l1.bg_mc
+  15320  if (!l1) goto L15433
+  15333  l1 = l1.getChildAt(0)
+  15337  if (!l1) goto L15433
+  15351  l1 = l1.getChildByName("w9")
+  15355  if (!l1) goto L15433
+  15368  l1 = l1.getChildAt(8)
+  15372  if (!l1) goto L15433
+  15400  l1.x = (((l73 + ((l40 * -4000) * 2)) + l71) - (48 * l68))
+  15416  l1.y = ((l21 + l72) - (48 * l68))
+  15423  l1.scaleX = l68
+  15430  l1.scaleY = l68
+  15433  L15433:
+  15435  l1 = this
+  15443  l1 = l1.stats_mc
+  15447  if (!l1) goto L15559
+  15457  l1 = l1.bg_mc
+  15461  if (!l1) goto L15559
+  15474  l1 = l1.getChildAt(0)
+  15478  if (!l1) goto L15559
+  15492  l1 = l1.getChildByName("wa")
+  15496  if (!l1) goto L15559
+  15509  l1 = l1.getChildAt(0)
+  15513  if (!l1) goto L15559
+  15535  l1.x = (l29 + (((1 - l40) * -4000) * 2))
+  15542  l1.y = l21
+  15549  l1.scaleX = l68
+  15556  l1.scaleY = l68
+  15559  L15559:
+  15561  l1 = this
+  15569  l1 = l1.stats_mc
+  15573  if (!l1) goto L15701
+  15583  l1 = l1.bg_mc
+  15587  if (!l1) goto L15701
+  15600  l1 = l1.getChildAt(0)
+  15604  if (!l1) goto L15701
+  15618  l1 = l1.getChildByName("wa")
+  15622  if (!l1) goto L15701
+  15635  l1 = l1.getChildAt(1)
+  15639  if (!l1) goto L15701
+  15667  l1.x = ((l29 + (((1 - l40) * -4000) * 2)) + (48 * l68))
+  15674  l1.y = l21
+  15691  l1.scaleX = ((l31 - (96 * l68)) / 928)
+  15698  l1.scaleY = l68
+  15701  L15701:
+  15703  l1 = this
+  15711  l1 = l1.stats_mc
+  15715  if (!l1) goto L15836
+  15725  l1 = l1.bg_mc
+  15729  if (!l1) goto L15836
+  15742  l1 = l1.getChildAt(0)
+  15746  if (!l1) goto L15836
+  15760  l1 = l1.getChildByName("wa")
+  15764  if (!l1) goto L15836
+  15777  l1 = l1.getChildAt(2)
+  15781  if (!l1) goto L15836
+  15812  l1.x = (((l29 + (((1 - l40) * -4000) * 2)) + l31) - (48 * l68))
+  15819  l1.y = l21
+  15826  l1.scaleX = l68
+  15833  l1.scaleY = l68
+  15836  L15836:
+  15838  l1 = this
+  15846  l1 = l1.stats_mc
+  15850  if (!l1) goto L15978
+  15860  l1 = l1.bg_mc
+  15864  if (!l1) goto L15978
+  15877  l1 = l1.getChildAt(0)
+  15881  if (!l1) goto L15978
+  15895  l1 = l1.getChildByName("wa")
+  15899  if (!l1) goto L15978
+  15912  l1 = l1.getChildAt(3)
+  15916  if (!l1) goto L15978
+  15938  l1.x = (l29 + (((1 - l40) * -4000) * 2))
+  15951  l1.y = (l21 + (48 * l68))
+  15958  l1.scaleX = l68
+  15975  l1.scaleY = ((l19 - (96 * l68)) / 138)
+  15978  L15978:
+  15980  l1 = this
+  15988  l1 = l1.stats_mc
+  15992  if (!l1) goto L16136
+  16002  l1 = l1.bg_mc
+  16006  if (!l1) goto L16136
+  16019  l1 = l1.getChildAt(0)
+  16023  if (!l1) goto L16136
+  16037  l1 = l1.getChildByName("wa")
+  16041  if (!l1) goto L16136
+  16054  l1 = l1.getChildAt(4)
+  16058  if (!l1) goto L16136
+  16086  l1.x = ((l29 + (((1 - l40) * -4000) * 2)) + (48 * l68))
+  16099  l1.y = (l21 + (48 * l68))
+  16116  l1.scaleX = ((l31 - (96 * l68)) / 928)
+  16133  l1.scaleY = ((l19 - (96 * l68)) / 138)
+  16136  L16136:
+  16138  l1 = this
+  16146  l1 = l1.stats_mc
+  16150  if (!l1) goto L16287
+  16160  l1 = l1.bg_mc
+  16164  if (!l1) goto L16287
+  16177  l1 = l1.getChildAt(0)
+  16181  if (!l1) goto L16287
+  16195  l1 = l1.getChildByName("wa")
+  16199  if (!l1) goto L16287
+  16212  l1 = l1.getChildAt(5)
+  16216  if (!l1) goto L16287
+  16247  l1.x = (((l29 + (((1 - l40) * -4000) * 2)) + l31) - (48 * l68))
+  16260  l1.y = (l21 + (48 * l68))
+  16267  l1.scaleX = l68
+  16284  l1.scaleY = ((l19 - (96 * l68)) / 138)
+  16287  L16287:
+  16289  l1 = this
+  16297  l1 = l1.stats_mc
+  16301  if (!l1) goto L16422
+  16311  l1 = l1.bg_mc
+  16315  if (!l1) goto L16422
+  16328  l1 = l1.getChildAt(0)
+  16332  if (!l1) goto L16422
+  16346  l1 = l1.getChildByName("wa")
+  16350  if (!l1) goto L16422
+  16363  l1 = l1.getChildAt(6)
+  16367  if (!l1) goto L16422
+  16389  l1.x = (l29 + (((1 - l40) * -4000) * 2))
+  16405  l1.y = ((l21 + l19) - (48 * l68))
+  16412  l1.scaleX = l68
+  16419  l1.scaleY = l68
+  16422  L16422:
+  16424  l1 = this
+  16432  l1 = l1.stats_mc
+  16436  if (!l1) goto L16573
+  16446  l1 = l1.bg_mc
+  16450  if (!l1) goto L16573
+  16463  l1 = l1.getChildAt(0)
+  16467  if (!l1) goto L16573
+  16481  l1 = l1.getChildByName("wa")
+  16485  if (!l1) goto L16573
+  16498  l1 = l1.getChildAt(7)
+  16502  if (!l1) goto L16573
+  16530  l1.x = ((l29 + (((1 - l40) * -4000) * 2)) + (48 * l68))
+  16546  l1.y = ((l21 + l19) - (48 * l68))
+  16563  l1.scaleX = ((l31 - (96 * l68)) / 928)
+  16570  l1.scaleY = l68
+  16573  L16573:
+  16575  l1 = this
+  16583  l1 = l1.stats_mc
+  16587  if (!l1) goto L16717
+  16597  l1 = l1.bg_mc
+  16601  if (!l1) goto L16717
+  16614  l1 = l1.getChildAt(0)
+  16618  if (!l1) goto L16717
+  16632  l1 = l1.getChildByName("wa")
+  16636  if (!l1) goto L16717
+  16649  l1 = l1.getChildAt(8)
+  16653  if (!l1) goto L16717
+  16684  l1.x = (((l29 + (((1 - l40) * -4000) * 2)) + l31) - (48 * l68))
+  16700  l1.y = ((l21 + l19) - (48 * l68))
+  16707  l1.scaleX = l68
+  16714  l1.scaleY = l68
+  16717  L16717:
+  16729  l74 = Number(((l21 + l72) - (7 * l14)))
+  16733  l1 = this
+  16741  l1 = l1.stats_mc
+  16745  if (!l1) goto L16867
+  16755  l1 = l1.bg_mc
+  16759  if (!l1) goto L16867
+  16772  l1 = l1.getChildAt(0)
+  16776  if (!l1) goto L16867
+  16790  l1 = l1.getChildByName("w5")
+  16794  if (!l1) goto L16867
+  16807  l1 = l1.getChildAt(0)
+  16811  if (!l1) goto L16867
+  16843  l1.x = (((l29 + (l31 / 2)) - (168 * l70)) + ((l40 * -4000) * 2))
+  16850  l1.y = l74
+  16857  l1.scaleX = l70
+  16864  l1.scaleY = l70
+  16867  L16867:
+  16869  l1 = this
+  16877  l1 = l1.stats_mc
+  16881  if (!l1) goto L16933
+  16891  l1 = l1.equip_mc
+  16895  if (!l1) goto L16933
+  16903  l1.x = l28
+  16910  l1.y = l23
+  16920  l1.scaleX = (1 * l26)
+  16930  l1.scaleY = (1 * l26)
+  16933  L16933:
+  16935  l1 = this
+  16943  l1 = l1.stats_mc
+  16947  if (!l1) goto L17015
+  16961  l1 = l1.getChildByName("dmDollBg")
+  16965  if (!l1) goto L17015
+  16979  l1.x = (l28 + (0 * l26))
+  16992  l1.y = (l23 + (-1 * l26))
+  17002  l1.scaleX = (1 * l26)
+  17012  l1.scaleY = (1 * l26)
+  17015  L17015:
+  17017  l1 = this
+  17025  l1 = l1.stats_mc
+  17029  if (!l1) goto L17131
+  17039  l1 = l1.equip_mc
+  17043  if (!l1) goto L17131
+  17053  l1 = l1.infoStatHolder_mc
+  17057  if (!l1) goto L17131
+  17077  l1.x = (((13 * l14) + (13 * l35)) / l26)
+  17108  l1.y = ((((l21 + ((l18 - (74 * l35)) / 2)) + (3 * l35)) - l23) / l26)
+  17118  l1.scaleX = (l35 / l26)
+  17128  l1.scaleY = (l35 / l26)
+  17131  L17131:
+  17147  l75 = Number(((l29 + (l31 / 2)) - (170 * l69)))
+  17163  l76 = Number((l21 + ((15500 / 1000) * l14)))
+  17167  l1 = this
+  17175  l1 = l1.stats_mc
+  17179  if (!l1) goto L17236
+  17189  l1 = l1.tabsHolder_mc
+  17193  if (!l1) goto L17236
+  17212  l1.x = (l75 + ((l40 * -4000) * 2))
+  17219  l1.y = l76
+  17226  l1.scaleX = l69
+  17233  l1.scaleY = l69
+  17236  L17236:
+  17238  l1 = this
+  17246  l1 = l1.stats_mc
+  17250  if (!l1) goto L17337
+  17260  l1 = l1.attrPointsWrn_mc
+  17264  if (!l1) goto L17337
+  17289  l1.x = ((l75 + (64 * l69)) + ((l40 * -4000) * 2))
+  17302  l1.y = (l76 + (5 * l69))
+  17318  l1.scaleX = ((1 * l69) * (6 / 10))
+  17334  l1.scaleY = ((1 * l69) * (6 / 10))
+  17337  L17337:
+  17339  l1 = this
+  17347  l1 = l1.stats_mc
+  17351  if (!l1) goto L17439
+  17361  l1 = l1.combatAbilityPointsWrn_mc
+  17365  if (!l1) goto L17439
+  17391  l1.x = ((l75 + (130 * l69)) + ((l40 * -4000) * 2))
+  17404  l1.y = (l76 + (5 * l69))
+  17420  l1.scaleX = ((1 * l69) * (6 / 10))
+  17436  l1.scaleY = ((1 * l69) * (6 / 10))
+  17439  L17439:
+  17441  l1 = this
+  17449  l1 = l1.stats_mc
+  17453  if (!l1) goto L17541
+  17463  l1 = l1.civilAbilityPointsWrn_mc
+  17467  if (!l1) goto L17541
+  17493  l1.x = ((l75 + (196 * l69)) + ((l40 * -4000) * 2))
+  17506  l1.y = (l76 + (5 * l69))
+  17522  l1.scaleX = ((1 * l69) * (6 / 10))
+  17538  l1.scaleY = ((1 * l69) * (6 / 10))
+  17541  L17541:
+  17543  l1 = this
+  17551  l1 = l1.stats_mc
+  17555  if (!l1) goto L17643
+  17565  l1 = l1.talentPointsWrn_mc
+  17569  if (!l1) goto L17643
+  17595  l1.x = ((l75 + (262 * l69)) + ((l40 * -4000) * 2))
+  17608  l1.y = (l76 + (5 * l69))
+  17624  l1.scaleX = ((1 * l69) * (6 / 10))
+  17640  l1.scaleY = ((1 * l69) * (6 / 10))
+  17643  L17643:
+  17645  l1 = this
+  17653  l1 = l1.stats_mc
+  17657  if (!l1) goto L17733
+  17667  l1 = l1.tabTitle_txt
+  17671  if (!l1) goto L17733
+  17703  l1.x = (((l29 + (l31 / 2)) - (165 * l70)) + ((l40 * -4000) * 2))
+  17716  l1.y = (l74 + (6 * l70))
+  17723  l1.scaleX = l70
+  17730  l1.scaleY = l70
+  17733  L17733:
+  17735  l1 = this
+  17758  l1.dmPfC = ((l29 + (l31 / 2)) + ((l40 * -4000) * 2))
+  17763  l1 = this
+  17771  l1 = l1.stats_mc
+  17775  if (!l1) goto L17850
+  17785  l1 = l1.pointsFrame_mc
+  17789  if (!l1) goto L17850
+  17820  l1.x = (((l29 + (l31 / 2)) + ((l40 * -4000) * 2)) - (80 * l70))
+  17833  l1.y = (l74 + (12 * l70))
+  17840  l1.scaleX = l70
+  17847  l1.scaleY = l70
+  17850  L17850:
+  17858  l9 = stats_mc.pointsFrame_mc
+  17862  if (!l9) goto L17886
+  17883  l9.x = (dmPfC - (dmPfHalf * l9.scaleX))
+  17886  L17886:
+  17888  l1 = this
+  17896  l1 = l1.stats_mc
+  17900  if (!l1) goto L17995
+  17910  l1 = l1.panelBg1_mc
+  17914  if (!l1) goto L17995
+  17939  l1.x = ((l29 + (4 * l14)) + ((l40 * -4000) * 2))
+  17952  l1.y = (l23 + (4 * l14))
+  17972  l1.scaleX = ((l31 - (2 * (4 * l14))) / 314)
+  17992  l1.scaleY = ((l25 - (2 * (4 * l14))) / 735)
+  17995  L17995:
+  17997  l1 = this
+  18005  l1 = l1.stats_mc
+  18009  if (!l1) goto L18084
+  18019  l1 = l1.combatAbilityHolder_mc
+  18023  if (!l1) goto L18084
+  18048  l1.x = ((l38 + (-12 * l30)) + ((l40 * -4000) * 2))
+  18061  l1.y = (l39 + (-1 * l30))
+  18071  l1.scaleX = (1 * l30)
+  18081  l1.scaleY = (1 * l30)
+  18084  L18084:
+  18086  l1 = this
+  18094  l1 = l1.stats_mc
+  18098  if (!l1) goto L18173
+  18108  l1 = l1.civicAbilityHolder_mc
+  18112  if (!l1) goto L18173
+  18137  l1.x = ((l38 + (-12 * l30)) + ((l40 * -4000) * 2))
+  18150  l1.y = (l39 + (-1 * l30))
+  18160  l1.scaleX = (1 * l30)
+  18170  l1.scaleY = (1 * l30)
+  18173  L18173:
+  18175  l1 = this
+  18183  l1 = l1.stats_mc
+  18187  if (!l1) goto L18262
+  18197  l1 = l1.talentHolder_mc
+  18201  if (!l1) goto L18262
+  18226  l1.x = ((l38 + (-12 * l30)) + ((l40 * -4000) * 2))
+  18239  l1.y = (l39 + (0 * l30))
+  18249  l1.scaleX = (1 * l30)
+  18259  l1.scaleY = (1 * l30)
+  18262  L18262:
+  18264  l1 = this
+  18272  l1 = l1.stats_mc
+  18276  if (!l1) goto L18351
+  18286  l1 = l1.tagsHolder_mc
+  18290  if (!l1) goto L18351
+  18315  l1.x = ((l38 + (-12 * l30)) + ((l40 * -4000) * 2))
+  18328  l1.y = (l39 + (-5 * l30))
+  18338  l1.scaleX = (1 * l30)
+  18348  l1.scaleY = (1 * l30)
+  18351  L18351:
+  18353  l1 = this
+  18361  l1 = l1.stats_mc
+  18365  if (!l1) goto L18440
+  18375  l1 = l1.visualHolder_mc
+  18379  if (!l1) goto L18440
+  18404  l1.x = ((l38 + (-1 * l30)) + ((l40 * -4000) * 2))
+  18417  l1.y = (l39 + (0 * l30))
+  18427  l1.scaleX = (1 * l30)
+  18437  l1.scaleY = (1 * l30)
+  18440  L18440:
+  18442  l1 = this
+  18450  l1 = l1.stats_mc
+  18454  if (!l1) goto L18529
+  18464  l1 = l1.customStats_mc
+  18468  if (!l1) goto L18529
+  18493  l1.x = ((l38 + (0 * l30)) + ((l40 * -4000) * 2))
+  18506  l1.y = (l39 + (0 * l30))
+  18516  l1.scaleX = (1 * l30)
+  18526  l1.scaleY = (1 * l30)
+  18529  L18529:
+  18531  l1 = this
+  18539  l1 = l1.stats_mc
+  18543  if (!l1) goto L18618
+  18553  l1 = l1.invTabHolder_mc
+  18557  if (!l1) goto L18618
+  18582  l1.x = ((l38 + (-16 * l30)) + ((l40 * -4000) * 2))
+  18595  l1.y = (l39 + (-40 * l30))
+  18605  l1.scaleX = (1 * l30)
+  18615  l1.scaleY = (1 * l30)
+  18618  L18618:
+  18620  l1 = this
+  18628  l1 = l1.stats_mc
+  18632  if (!l1) goto L18707
+  18642  l1 = l1.skillTabHolder_mc
+  18646  if (!l1) goto L18707
+  18671  l1.x = ((l38 + (8 * l30)) + ((l40 * -4000) * 2))
+  18684  l1.y = (l39 + (-1 * l30))
+  18694  l1.scaleX = (1 * l30)
+  18704  l1.scaleY = (1 * l30)
+  18707  L18707:
+  18709  l1 = this
+  18717  l1 = l1.stats_mc
+  18721  if (!l1) goto L18796
+  18731  l1 = l1.panelBg2_mc
+  18735  if (!l1) goto L18796
+  18760  l1.x = ((l38 + (0 * l30)) + ((l40 * -4000) * 2))
+  18773  l1.y = (l39 + (0 * l30))
+  18783  l1.scaleX = (1 * l30)
+  18793  l1.scaleY = (1 * l30)
+  18796  L18796:
+  18798  l1 = this
+  18806  l1 = l1.stats_mc
+  18810  if (!l1) goto L18880
+  18820  l1 = l1.scrollbarHolder_mc
+  18824  if (!l1) goto L18880
+  18850  l1.x = ((l38 + (668 * l30)) + ((l40 * -4000) * 2))
+  18863  l1.y = (l39 + (49 * l30))
+  18870  l1.scaleX = l30
+  18877  l1.scaleY = l30
+  18880  L18880:
+  18882  if (!l3) goto L19150
+  18888  l1 = this
+  18896  l1 = l1.stats_mc
+  18900  if (!l1) goto L18964
+  18910  l1 = l1.mainStats_mc
+  18914  if (!l1) goto L18964
+  18928  l1.x = (l29 + (13 * l14))
+  18947  l1.y = ((l21 + (l19 / 2)) - (13 * l36))
+  18954  l1.scaleX = l36
+  18961  l1.scaleY = l36
+  18964  L18964:
+  18966  l1 = this
+  18974  l1 = l1.stats_mc
+  18978  if (!l1) goto L19026
+  18988  l1 = l1.mainStats_mc
+  18992  if (!l1) goto L19026
+  19002  l1 = l1.statHolder_mc
+  19006  if (!l1) goto L19026
+  19016  l1.x = -16000
+  19023  l1.y = 30
+  19026  L19026:
+  19028  l1 = this
+  19036  l1 = l1.stats_mc
+  19040  if (!l1) goto L19086
+  19050  l1 = l1.mainStats_mc
+  19054  if (!l1) goto L19086
+  19064  l1 = l1.secStatHolder_mc
+  19068  if (!l1) goto L19086
+  19076  l1.x = 0
+  19083  l1.y = 0
+  19086  L19086:
+  19088  l1 = this
+  19096  l1 = l1.stats_mc
+  19100  if (!l1) goto L19146
+  19110  l1 = l1.mainStats_mc
+  19114  if (!l1) goto L19146
+  19124  l1 = l1.resistancesStatHolder_mc
+  19128  if (!l1) goto L19146
+  19136  l1.x = 0
+  19143  l1.y = 0
+  19146  L19146:
+  19146  goto L19410
+  19150  L19150:
+  19152  l1 = this
+  19160  l1 = l1.stats_mc
+  19164  if (!l1) goto L19228
+  19174  l1 = l1.mainStats_mc
+  19178  if (!l1) goto L19228
+  19192  l1.x = (l38 + (20 * l30))
+  19205  l1.y = (l39 + (9 * l30))
+  19215  l1.scaleX = (1 * l30)
+  19225  l1.scaleY = (1 * l30)
+  19228  L19228:
+  19230  l1 = this
+  19238  l1 = l1.stats_mc
+  19242  if (!l1) goto L19288
+  19252  l1 = l1.mainStats_mc
+  19256  if (!l1) goto L19288
+  19266  l1 = l1.statHolder_mc
+  19270  if (!l1) goto L19288
+  19278  l1.x = 20
+  19285  l1.y = 30
+  19288  L19288:
+  19290  l1 = this
+  19298  l1 = l1.stats_mc
+  19302  if (!l1) goto L19349
+  19312  l1 = l1.mainStats_mc
+  19316  if (!l1) goto L19349
+  19326  l1 = l1.secStatHolder_mc
+  19330  if (!l1) goto L19349
+  19339  l1.x = 360
+  19346  l1.y = 30
+  19349  L19349:
+  19351  l1 = this
+  19359  l1 = l1.stats_mc
+  19363  if (!l1) goto L19410
+  19373  l1 = l1.mainStats_mc
+  19377  if (!l1) goto L19410
+  19387  l1 = l1.resistancesStatHolder_mc
+  19391  if (!l1) goto L19410
+  19399  l1.x = 20
+  19407  l1.y = 196
+  19410  L19410:
+  19412  l1 = this
+  19430  l1.dmStX = ((l29 + (13 * l14)) + (7 * l14))
+  19435  l1 = this
+  19456  l1.dmStW = ((l31 - (2 * (13 * l14))) - (14 * l14))
+  19461  l1 = this
+  19467  l1.dmStSS = l36
+  19472  l1 = this
+  19484  l1.dmStCY = (l21 + (l19 / 2))
+  19489  l8 = null
+  19493  l11 = null
+  19500  l8 = stats_mc
+  19504  if (!l8) goto L19602
+  19514  l8 = l8.combatAbilityHolder_mc
+  19518  if (!l8) goto L19602
+  19528  l8 = l8.list
+  19532  if (!l8) goto L19602
+  19542  l11 = l8.m_scrollbar_mc
+  19546  if (!l11) goto L19602
+  19556  l10 = Number(l11.x)
+  19564  l77 = Number(l11.y)
+  19573  l8.setFrame(610, l37)
+  19581  l11.x = l10
+  19588  l11.y = l77
+  19598  l11.setLength((-30 + l37))
+  19602  L19602:
+  19607  l8 = stats_mc
+  19611  if (!l8) goto L19709
+  19621  l8 = l8.civicAbilityHolder_mc
+  19625  if (!l8) goto L19709
+  19635  l8 = l8.list
+  19639  if (!l8) goto L19709
+  19649  l11 = l8.m_scrollbar_mc
+  19653  if (!l11) goto L19709
+  19663  l10 = Number(l11.x)
+  19671  l77 = Number(l11.y)
+  19680  l8.setFrame(610, l37)
+  19688  l11.x = l10
+  19695  l11.y = l77
+  19705  l11.setLength((-30 + l37))
+  19709  L19709:
+  19714  l8 = stats_mc
+  19718  if (!l8) goto L19816
+  19728  l8 = l8.talentHolder_mc
+  19732  if (!l8) goto L19816
+  19742  l8 = l8.list
+  19746  if (!l8) goto L19816
+  19756  l11 = l8.m_scrollbar_mc
+  19760  if (!l11) goto L19816
+  19770  l10 = Number(l11.x)
+  19778  l77 = Number(l11.y)
+  19787  l8.setFrame(668, l37)
+  19795  l11.x = l10
+  19802  l11.y = l77
+  19812  l11.setLength((-30 + l37))
+  19816  L19816:
+  19821  l8 = stats_mc
+  19825  if (!l8) goto L19923
+  19835  l8 = l8.tagsHolder_mc
+  19839  if (!l8) goto L19923
+  19849  l8 = l8.list
+  19853  if (!l8) goto L19923
+  19863  l11 = l8.m_scrollbar_mc
+  19867  if (!l11) goto L19923
+  19877  l10 = Number(l11.x)
+  19885  l77 = Number(l11.y)
+  19894  l8.setFrame(668, l37)
+  19902  l11.x = l10
+  19909  l11.y = l77
+  19919  l11.setLength((-30 + l37))
+  19923  L19923:
+  19928  l8 = stats_mc
+  19932  if (!l8) goto L20030
+  19942  l8 = l8.visualHolder_mc
+  19946  if (!l8) goto L20030
+  19956  l8 = l8.list
+  19960  if (!l8) goto L20030
+  19970  l11 = l8.m_scrollbar_mc
+  19974  if (!l11) goto L20030
+  19984  l10 = Number(l11.x)
+  19992  l77 = Number(l11.y)
+  20001  l8.setFrame(668, l37)
+  20009  l11.x = l10
+  20016  l11.y = l77
+  20026  l11.setLength((-30 + l37))
+  20030  L20030:
+  20032  l1 = this
+  20040  l1 = l1.stats_mc
+  20044  if (!l1) goto L20090
+  20054  l1 = l1.tagsHolder_mc
+  20058  if (!l1) goto L20090
+  20068  l1 = l1.bgGlow_mc
+  20072  if (!l1) goto L20090
+  20087  l1.scaleY = ((1 * l37) / 735)
+  20090  L20090:
+  20092  l1 = this
+  20100  l1 = l1.stats_mc
+  20104  if (!l1) goto L20150
+  20114  l1 = l1.talentHolder_mc
+  20118  if (!l1) goto L20150
+  20128  l1 = l1.bgGlow_mc
+  20132  if (!l1) goto L20150
+  20147  l1.scaleY = ((1 * l37) / 735)
+  20150  L20150:
+  20152  l1 = this
+  20160  l1 = l1.stats_mc
+  20164  if (!l1) goto L20240
+  20174  l1 = l1.charInfo_mc
+  20178  if (!l1) goto L20240
+  20189  l1.x = (l32 / 2)
+  20211  l1.y = ((35 * l14) - (16 * (l14 * (11 / 10))))
+  20224  l1.scaleX = (l14 * (11 / 10))
+  20237  l1.scaleY = (l14 * (11 / 10))
+  20240  L20240:
+  20242  l1 = this
+  20250  l1 = l1.stats_mc
+  20254  if (!l1) goto L20281
+  20264  l1 = l1.title_txt
+  20268  if (!l1) goto L20281
+  20278  l1.x = -4000
+  20281  L20281:
+  20283  l1 = this
+  20291  l1 = l1.stats_mc
+  20295  if (!l1) goto L20322
+  20305  l1 = l1.equipment_txt
+  20309  if (!l1) goto L20322
+  20319  l1.x = -4000
+  20322  L20322:
+  20324  l1 = this
+  20332  l1 = l1.stats_mc
+  20336  if (!l1) goto L20403
+  20346  l1 = l1.close_mc
+  20350  if (!l1) goto L20403
+  20367  l1.x = ((l32 - (33 * l14)) - 25)
+  20380  l1.y = ((48 * l14) - 25)
+  20390  l1.scaleX = (50 / 23)
+  20400  l1.scaleY = (50 / 23)
+  20403  L20403:
+  20405  l1 = this
+  20413  l1 = l1.stats_mc
+  20417  if (!l1) goto L20495
+  20427  l1 = l1.hitArea_mc
+  20431  if (!l1) goto L20495
+  20439  l1.x = 0
+  20446  l1.y = 0
+  20460  l1.scaleX = ((1 * l32) / 680)
+  20492  l1.scaleY = ((1 * (((l40 * 0) + ((1 - l40) * l13)) + (l40 * l22))) / 1085)
+  20495  L20495:
+  20497  l1 = this
+  20509  l1 = l1.getChildByName("dmDoll_mc")
+  20513  if (!l1) goto L20598
+  20547  l1.x = (((l33 + (33 * l14)) - ((54 * l14) / 2)) + ((l40 * -4000) * 2))
+  20569  l1.y = ((l34 + (48 * l14)) - ((54 * l14) / 2))
+  20582  l1.scaleX = ((54 * l14) / 74)
+  20595  l1.scaleY = ((54 * l14) / 74)
+  20598  L20598:
+  20600  l1 = this
+  20612  l1 = l1.getChildByName("dmDoll2_mc")
+  20616  if (!l1) goto L20704
+  20653  l1.x = (((l33 + (33 * l14)) - ((54 * l14) / 2)) + (((1 - l40) * -4000) * 2))
+  20675  l1.y = ((l34 + (48 * l14)) - ((54 * l14) / 2))
+  20688  l1.scaleX = ((54 * l14) / 74)
+  20701  l1.scaleY = ((54 * l14) / 74)
+  20704  L20704:
+  20706  l1 = this
+  20720  l1.uiLeft = Number(int((l33 + (1 / 2))))
+  20725  l1 = this
+  20742  l1.uiRight = Number(int(((l33 + l32) + (1 / 2))))
+  20747  l1 = this
+  20761  l1.uiTop = Number(int((l34 + (1 / 2))))
+  20766  l1 = this
+  20781  l1.uiMinHeight = Number(int((190 + (1 / 2))))
+  20786  l1 = this
+  20801  l1.uiMinWidth = Number(int((150 + (1 / 2))))
+  20810  if (dmLastSW == l43) goto L20854
+  20817  dmLastSW = l43
+  20831  ExternalInterface.call("setMcSize", l43, 1080)
+  20850  ExternalInterface.call("setPosition", "topleft", "screen", "topleft")
+  20854  L20854:
+  20854  return
+
+== characterSheet_fla.MainTimeline::onEventInit   (5 statements, 0 layout)
+      3  dmInitOrig()
+      8  dmHook()
+     15  dmLastSW = 0
+     19  dmLay()
+     23  return
+
+== characterSheet_fla.MainTimeline::onEventResolution   (7 statements, 0 layout)
+      7  dmResOrig(arg1, arg2)
+     14  if (arg2 !> 0) goto L29
+     26  dmW = ((arg1 * 1080) / arg2)
+     29  L29:
+     32  dmLastSW = 0
+     36  dmLay()
+     40  return
+
+========== skills_p.swf : SUMMARY ==========
+skills_p.swf                 stage 1354x1120 layout="fixed" anchorId="skillPanel" anchorPos="center" anchorTPos="center" anchorTarget="screen" isDragging=true
+    registerAnchorId   ("skills" + arg1)  <- skills_fla.MainTimeline::setPlayer
+    setAnchor          "center", "screen", "center"  <- skills_fla.MainTimeline::setPlayer
+
+========== skills_p.swf : BYTECODE ==========
+skills_p.swf: stage 1354x1120, 60 fps, 1 frames, SWF 12, document class skills_fla.MainTimeline
+
+== skills_fla.MainTimeline::dmInitOrig   (18 statements, 1 layout)
+      6  skillPane_mc.init()
+     21  skillPane_mc.filterContainer_mc.addChild(filterButtons)
+     30  filterButtons.canPositionInvisibleElements = false
+     39  filterButtons.EL_SPACING = 3
+     45  l1 = uint(1)
+     46  goto L61
+     50  L50:
+     53  addFilter(l1)
+     60  l1 = uint((l1 + 1))
+     61  L61:
+     64  if (l1 < 13) goto L50
+     76  skillPane_mc.leftCycle_mc.initButton(true)
+     88  skillPane_mc.rightCycle_mc.initButton(false)
+     97  memoryPageHitRect_mc.visible = false
+    104  skillPreview_mc.init()
+    123  skillPane_mc.occupiedMemory_mc.text_txt.autoSize = TextFieldAutoSize.LEFT
+    134  skillPane_mc.frame_mc.setHL(false)
+    138  return
+
+== skills_fla.MainTimeline::onEventUp   (24 statements, 0 layout)
+      3  l2 = false
+      4  goto L43
+      8  L8:
+     18  ExternalInterface.call("PlaySound", "UI_Game_Inventory_Close")
+     28  ExternalInterface.call("hideUI")
+     33  l2 = true
+     34  goto L108
+     38  L38:
+     39  goto L108
+     43  L43:
+     51  l3 = events[arg1]
+     56  if ("IE UICancel" !== l3) goto L66
+     62  goto L92
+     66  L66:
+     70  if ("IE ToggleInGameMenu" !== l3) goto L80
+     76  goto L92
+     80  L80:
+     80  goto L90
+     86  goto L92
+     90  L90:
+     92  L92:
+     94  switch ((0 ?: 2)) default L38, cases L8 L8 L38
+    108  L108:
+    109  return l2
+
+== skills_fla.MainTimeline::onEventDown   (22 statements, 0 layout)
+      3  l2 = false
+      4  goto L20
+      8  L8:
+     10  l2 = true
+     11  goto L85
+     15  L15:
+     16  goto L85
+     20  L20:
+     28  l3 = events[arg1]
+     33  if ("IE UICancel" !== l3) goto L43
+     39  goto L69
+     43  L43:
+     47  if ("IE ToggleInGameMenu" !== l3) goto L57
+     53  goto L69
+     57  L57:
+     57  goto L67
+     63  goto L69
+     67  L67:
+     69  L69:
+     71  switch ((0 ?: 2)) default L15, cases L8 L8 L15
+     85  L85:
+     86  return l2
+
+== skills_fla.MainTimeline::onEventInit   (203 statements, 46 layout)
+      4  l1 = null
+      8  l2 = null
+     12  l3 = null
+     16  l4 = null
+     20  l5 = null
+     23  dmInitOrig()
+     29  l1 = this
+     37  l1 = l1.skillPane_mc
+     41  if (!l1) goto L103
+     58  l1.x = (42.39999999999998 + (l1.x * 0.95))
+     74  l1.y = (45.6 + (l1.y * 0.88))
+     87  l1.scaleX = (l1.scaleX * 0.95)
+    100  l1.scaleY = (l1.scaleY * 0.88)
+    103  L103:
+    105  l1 = this
+    113  l1 = l1.memoryPageHitRect_mc
+    117  if (!l1) goto L179
+    134  l1.x = (42.39999999999998 + (l1.x * 0.95))
+    150  l1.y = (45.6 + (l1.y * 0.88))
+    163  l1.scaleX = (l1.scaleX * 0.95)
+    176  l1.scaleY = (l1.scaleY * 0.88)
+    179  L179:
+    181  l1 = this
+    189  l1 = l1.dragHit_mc
+    193  if (!l1) goto L255
+    210  l1.x = (42.39999999999998 + (l1.x * 0.95))
+    226  l1.y = (45.6 + (l1.y * 0.88))
+    239  l1.scaleX = (l1.scaleX * 0.95)
+    252  l1.scaleY = (l1.scaleY * 0.88)
+    255  L255:
+    257  l1 = this
+    265  l1 = l1.skillPane_mc
+    269  if (!l1) goto L281
+    278  l1.listWidth = 462
+    281  L281:
+    283  l1 = this
+    291  l1 = l1.skillPane_mc
+    295  if (!l1) goto L343
+    305  l1 = l1.skillContainer_mc
+    309  if (!l1) goto L343
+    317  l1.scaleX = 1.1594202898550725
+    324  l1.scaleY = 1.251646903820817
+    332  l1.x = 130
+    340  l1.y = 322
+    343  L343:
+    345  l1 = this
+    353  l1 = l1.skillPane_mc
+    357  if (!l1) goto L403
+    367  l1 = l1.leftPageFrame_mc
+    371  if (!l1) goto L403
+    379  l1.scaleX = 1.1594202898550725
+    386  l1.scaleY = 1.251646903820817
+    393  l1.x = 116.08695652173913
+    400  l1.y = 319.4967061923584
+    403  L403:
+    405  l1 = this
+    413  l1 = l1.skillPane_mc
+    417  if (!l1) goto L487
+    427  l1 = l1.skillLists
+    431  if (!l1) goto L487
+    443  l1.setFrame(462, 477)
+    453  l1.scrollbarSpacing = -520
+    472  l1.m_scrollbar_mc.x = (l1.m_scrollbar_mc.x + -12)
+    483  l1.m_scrollbar_mc.setLength(349)
+    487  L487:
+    489  l1 = this
+    497  l1 = l1.skillPane_mc
+    501  if (!l1) goto L554
+    511  l1 = l1.leftPageFrame_mc
+    515  if (!l1) goto L554
+    527  l2 = skillPane_mc.skillLists
+    531  if (!l2) goto L554
+    550  l1.setSize(l2.width, (l2.height + 4))
+    554  L554:
+    556  l1 = this
+    564  l1 = l1.skillPane_mc
+    568  if (!l1) goto L616
+    578  l1 = l1.memoryContainer_mc
+    582  if (!l1) goto L616
+    590  l1.scaleX = 1.1594202898550725
+    597  l1.scaleY = 1.251646903820817
+    605  l1.x = 704
+    613  l1.y = 322
+    616  L616:
+    618  l1 = this
+    626  l1 = l1.skillPane_mc
+    630  if (!l1) goto L676
+    640  l1 = l1.rightPageFrame_mc
+    644  if (!l1) goto L676
+    652  l1.scaleX = 1.1594202898550725
+    659  l1.scaleY = 1.251646903820817
+    666  l1.x = 680.8115942028985
+    673  l1.y = 319.4967061923584
+    676  L676:
+    678  l1 = this
+    686  l1 = l1.skillPane_mc
+    690  if (!l1) goto L758
+    700  l1 = l1.memoryLists
+    704  if (!l1) goto L758
+    716  l1.setFrame(462, 477)
+    724  l1.SB_SPACING = -45
+    743  l1.m_scrollbar_mc.x = (l1.m_scrollbar_mc.x + 12)
+    754  l1.m_scrollbar_mc.setLength(349)
+    758  L758:
+    760  l1 = this
+    768  l1 = l1.skillPane_mc
+    772  if (!l1) goto L825
+    782  l1 = l1.rightPageFrame_mc
+    786  if (!l1) goto L825
+    798  l2 = skillPane_mc.memoryLists
+    802  if (!l2) goto L825
+    821  l1.setSize(l2.width, (l2.height + 4))
+    825  L825:
+    827  l1 = this
+    835  l1 = l1.skillPane_mc
+    839  if (!l1) goto L915
+    849  l1 = l1.Xclose_mc
+    853  if (!l1) goto L915
+    870  l1.x = (-1719.9199084668194 + (l1.x * 2.288329519450801))
+    886  l1.y = (-60.28458498023717 + (l1.y * 2.470355731225297))
+    899  l1.scaleX = (l1.scaleX * 2.288329519450801)
+    912  l1.scaleY = (l1.scaleY * 2.470355731225297)
+    915  L915:
+    917  l1 = this
+    925  l1 = l1.skillPane_mc
+    929  if (!l1) goto L1005
+    939  l1 = l1.leftCycle_mc
+    943  if (!l1) goto L1005
+    960  l1.x = (-190.50000000000003 + (l1.x * 1.3))
+    976  l1.y = (-34.800000000000004 + (l1.y * 1.3))
+    989  l1.scaleX = (l1.scaleX * 1.3)
+   1002  l1.scaleY = (l1.scaleY * 1.3)
+   1005  L1005:
+   1007  l1 = this
+   1015  l1 = l1.skillPane_mc
+   1019  if (!l1) goto L1095
+   1029  l1 = l1.rightCycle_mc
+   1033  if (!l1) goto L1095
+   1050  l1.x = (-215.70000000000005 + (l1.x * 1.3))
+   1066  l1.y = (-34.800000000000004 + (l1.y * 1.3))
+   1079  l1.scaleX = (l1.scaleX * 1.3)
+   1092  l1.scaleY = (l1.scaleY * 1.3)
+   1095  L1095:
+   1097  l1 = this
+   1105  l1 = l1.skillPane_mc
+   1109  if (!l1) goto L1185
+   1119  l1 = l1.allBtn_mc
+   1123  if (!l1) goto L1185
+   1140  l1.x = (-74.25 + (l1.x * 1.25))
+   1156  l1.y = (-39.25 + (l1.y * 1.25))
+   1169  l1.scaleX = (l1.scaleX * 1.25)
+   1182  l1.scaleY = (l1.scaleY * 1.25)
+   1185  L1185:
+   1187  l1 = this
+   1195  l1 = l1.skillPane_mc
+   1199  if (!l1) goto L1302
+   1209  l1 = l1.Xclose_mc
+   1213  if (!l1) goto L1302
+   1226  l3 = l1.getBounds(l1)
+   1234  l2 = l1.graphics
+   1238  if (!l2) goto L1302
+   1248  l2.beginFill(0, 0)
+   1292  l2.drawRect(((l3.x + (l3.width / 2)) - 22), ((l3.y + (l3.height / 2)) - 22), 44, 44)
+   1298  l2.endFill()
+   1302  L1302:
+   1304  l1 = this
+   1312  l1 = l1.skillPane_mc
+   1316  if (!l1) goto L1419
+   1326  l1 = l1.allBtn_mc
+   1330  if (!l1) goto L1419
+   1343  l3 = l1.getBounds(l1)
+   1351  l2 = l1.graphics
+   1355  if (!l2) goto L1419
+   1365  l2.beginFill(0, 0)
+   1409  l2.drawRect(((l3.x + (l3.width / 2)) - 42), ((l3.y + (l3.height / 2)) - 22), 84, 45)
+   1415  l2.endFill()
+   1419  L1419:
+   1421  l1 = this
+   1429  l1 = l1.skillPane_mc
+   1433  if (!l1) goto L1536
+   1443  l1 = l1.leftCycle_mc
+   1447  if (!l1) goto L1536
+   1460  l3 = l1.getBounds(l1)
+   1468  l2 = l1.graphics
+   1472  if (!l2) goto L1536
+   1482  l2.beginFill(0, 0)
+   1526  l2.drawRect(((l3.x + (l3.width / 2)) - 26), ((l3.y + (l3.height / 2)) - 42), 52, 84)
+   1532  l2.endFill()
+   1536  L1536:
+   1538  l1 = this
+   1546  l1 = l1.skillPane_mc
+   1550  if (!l1) goto L1653
+   1560  l1 = l1.rightCycle_mc
+   1564  if (!l1) goto L1653
+   1577  l3 = l1.getBounds(l1)
+   1585  l2 = l1.graphics
+   1589  if (!l2) goto L1653
+   1599  l2.beginFill(0, 0)
+   1643  l2.drawRect(((l3.x + (l3.width / 2)) - 26), ((l3.y + (l3.height / 2)) - 42), 52, 84)
+   1649  l2.endFill()
+   1653  L1653:
+   1654  dmFilterFit()
+   1658  return
+
+========== playerInfo_p.swf : SUMMARY ==========
+playerInfo_p.swf             stage 1920x2000 layout="fixed" uiScaling=1 isDragging=false
+    registerAnchorId   ("dmPlayerInfo" ?: "playerInfo")  <- playerInfo_fla.MainTimeline::set isGMState
+    setAnchor          "topleft", "screen", "topleft"  <- playerInfo_fla.MainTimeline::set isGMState
+    registerAnchorId   ("playerInfo_c" + arg1)  <- playerInfo_fla.MainTimeline::setAnchor
+    setAnchor          "topleft", "splitscreen", "topleft"  <- playerInfo_fla.MainTimeline::setAnchor
+    setAnchor          "topright", "splitscreen", "topright"  <- playerInfo_fla.MainTimeline::setAnchor
+
+========== playerInfo_p.swf : BYTECODE ==========
+playerInfo_p.swf: stage 1920x2000, 60 fps, 1 frames, SWF 12, document class playerInfo_fla.MainTimeline
+
+== playerInfo_fla.MainTimeline::onEventResize   (1 statements, 0 layout)
+      2  return
+
+== playerInfo_fla.MainTimeline::onEventUp   (1 statements, 0 layout)
+      3  return false
+
+== playerInfo_fla.MainTimeline::onEventInit   (1 statements, 0 layout)
+      2  return
+
+== playerInfo_fla.MainTimeline::setAnchor   (10 statements, 3 layout)
+     13  ExternalInterface.call("registerAnchorId", ("playerInfo_c" + arg1))
+     18  if (!arg2) goto L45
+     37  ExternalInterface.call("setAnchor", "topleft", "splitscreen", "topleft")
+     41  goto L64
+     45  L45:
+     60  ExternalInterface.call("setAnchor", "topright", "splitscreen", "topright")
+     64  L64:
+     66  setLeft(arg2)
+     77  ExternalInterface.call("anchorSet", arg1)
+     81  return
+
+== playerInfo_fla.MainTimeline::onEventDown   (23 statements, 0 layout)
+      3  l4 = NaN
+      7  l2 = ""
+      9  l3 = false
+     63  if (!((((arg1 < events.length) && (arg1 >= 0)) && startsWith(events[arg1], "IE UISelectChar")) && !isGMState)) goto L273
+     96  l2 = events[arg1].substr(15, (events[arg1].length - 15))
+    112  if (!(!(l2 == "") && !(l2 == null))) goto L273
+    124  l4 = Number((Number(l2) - 1))
+    153  if (!((dcTStr == "") || !(events[arg1] == dcTStr))) goto L230
+    166  if (l4 !< player_array.length) goto L226
+    179  ExternalInterface.call("PlaySound", "UI_Game_Sel")
+    201  ExternalInterface.call("charSel", player_array[l4].characterHandle)
+    206  l3 = true
+    216  dcTStr = events[arg1]
+    223  doubleClickTimer.start()
+    226  L226:
+    226  goto L273
+    230  L230:
+    233  dcTStr = ""
+    245  if (l4 !< player_array.length) goto L273
+    267  ExternalInterface.call("centerCamOnCharacter", player_array[l4].characterHandle)
+    272  l3 = true
+    273  L273:
+    274  return l3
+
+========== minimap_p.swf : SUMMARY ==========
+minimap_p.swf                stage 780x2000 layout="fixed" uiScaling=1
+    registerAnchorId   "minimap"  <- minimap_fla.MainTimeline::dmInitOrig
+    setAnchor          "topright", "screen", "topright"  <- minimap_fla.MainTimeline::dmInitOrig
+
+========== minimap_p.swf : BYTECODE ==========
+minimap_p.swf: stage 780x2000, 60 fps, 1 frames, SWF 12, document class minimap_fla.MainTimeline
+
+== minimap_fla.MainTimeline::updateScale   (2 statements, 0 layout)
+      5  map_mc.updateScale()
+      9  return
+
+== minimap_fla.MainTimeline::setMapSize   (2 statements, 0 layout)
+      7  map_mc.setMapSize(arg1, arg2)
+     11  return
+
+== minimap_fla.MainTimeline::dmInitOrig   (37 statements, 3 layout)
+      4  l1 = 0
+      8  l2 = null
+     18  title_txt.autoSize = TextFieldAutoSize.CENTER
+     30  ExternalInterface.call("registerAnchorId", "minimap")
+     49  ExternalInterface.call("setAnchor", "topright", "screen", "topright")
+     57  armourDoll_mc.visible = false
+     64  armourDoll_mc.mouseChildren = false
+     71  armourDoll_mc.mouseEnabled = false
+     78  tension_mc.mouseEnabled = false
+     85  tension_mc.mouseChildren = false
+     92  setBtnVisible(0, false)
+     97  stopHomeSteadAttention()
+    104  north_mc.visible = false
+    110  tension_mc.onInit()
+    117  map_mc.init()
+    128  map_mc.frame_mc.mouseEnabled = false
+    138  map_mc.frame_mc.mouseChildren = false
+    145  north_mc.mouseEnabled = false
+    152  north_mc.mouseChildren = false
+    159  map_mc.mouseEnabled = false
+    166  map_mc.mouseChildren = false
+    171  l1 = 0
+    172  goto L218
+    176  L176:
+    184  l2 = new Ping()
+    187  l2.visible = false
+    203  map_mc.mapHolder_mc.mapContent_mc.container_mc.addChild(l2)
+    213  pingPool[l1] = l2
+    216  l1++
+    218  L218:
+    223  if (l1 <= pingPoolIdx) goto L176
+    234  pingButton_mc.init(onPingButtonPressed)
+    245  pingButton_mc.onOverFunc = onPingButtonOver
+    255  pingButton_mc.onOutFunc = onPingButtonOut
+    265  diplomacy_mc.init(diplomacyPressed)
+    273  diplomacy_mc.visible = false
+    276  return
+
+== minimap_fla.MainTimeline::onEventDown   (22 statements, 0 layout)
+      3  l2 = false
+      4  goto L82
+      8  L8:
+     13  if (!isMouseOverMap) goto L73
+     67  ExternalInterface.call("minimapPing", (map_mc.mapHolder_mc.mapContent_mc.container_mc.mouseX / map_mc.currScale), (map_mc.mapHolder_mc.mapContent_mc.container_mc.mouseY / map_mc.currScale))
+     72  l2 = true
+     73  L73:
+     73  goto L130
+     77  L77:
+     78  goto L130
+     82  L82:
+     90  l3 = events[arg1]
+     95  if ("IE Ping" !== l3) goto L105
+    101  goto L117
+    105  L105:
+    105  goto L115
+    111  goto L117
+    115  L115:
+    117  L117:
+    119  switch ((0 ?: 1)) default L77, cases L8 L77
+    130  L130:
+    131  return l2
+
+== minimap_fla.MainTimeline::onEventInit   (84 statements, 20 layout)
+      4  l1 = null
+      7  dmInitOrig()
+     12  dmMmGrow()
+     20  l1 = hit_mc
+     24  if (!l1) goto L54
+     38  l1.x = (l1.x + -42)
+     51  l1.y = (l1.y + 29)
+     54  L54:
+     58  l1 = map_mc
+     62  if (!l1) goto L92
+     76  l1.x = (l1.x + -42)
+     89  l1.y = (l1.y + 29)
+     92  L92:
+     96  l1 = tension_mc
+    100  if (!l1) goto L130
+    114  l1.x = (l1.x + -42)
+    127  l1.y = (l1.y + 29)
+    130  L130:
+    134  l1 = north_mc
+    138  if (!l1) goto L168
+    152  l1.x = (l1.x + -42)
+    165  l1.y = (l1.y + 29)
+    168  L168:
+    172  l1 = armourDoll_mc
+    176  if (!l1) goto L206
+    190  l1.x = (l1.x + -42)
+    203  l1.y = (l1.y + 29)
+    206  L206:
+    210  l1 = tensionHit_mc
+    214  if (!l1) goto L244
+    228  l1.x = (l1.x + -42)
+    241  l1.y = (l1.y + 29)
+    244  L244:
+    248  l1 = title_txt
+    252  if (!l1) goto L282
+    266  l1.x = (l1.x + -42)
+    279  l1.y = (l1.y + 29)
+    282  L282:
+    286  l1 = pingButton_mc
+    290  if (!l1) goto L320
+    304  l1.x = (l1.x + -4)
+    317  l1.y = (l1.y + -61)
+    320  L320:
+    324  l1 = homestead_mc
+    328  if (!l1) goto L358
+    342  l1.x = (l1.x + 25)
+    355  l1.y = (l1.y + -47)
+    358  L358:
+    362  l1 = diplomacy_mc
+    366  if (!l1) goto L399
+    381  l1.x = (l1.x + 157)
+    396  l1.y = (l1.y + -131)
+    399  L399:
+    403  l1 = hit_mc
+    407  if (!l1) goto L431
+    415  l1.dmCode = 2
+    427  l1.addEventListener("mouseDown", dmBDown)
+    431  L431:
+    433  l2 = null
+    437  l3 = null
+    448  l1 = getChildByName("pingButton_mc")
+    452  if (!l1) goto L541
+    465  l3 = l1.getBounds(l1)
+    473  l2 = l1.graphics
+    477  if (!l2) goto L541
+    487  l2.beginFill(0, 0)
+    531  l2.drawRect(((l3.x + (l3.width / 2)) - 32), ((l3.y + (l3.height / 2)) - 32), 64, 64)
+    537  l2.endFill()
+    541  L541:
+    543  l2 = null
+    547  l3 = null
+    558  l1 = getChildByName("homestead_mc")
+    562  if (!l1) goto L651
+    575  l3 = l1.getBounds(l1)
+    583  l2 = l1.graphics
+    587  if (!l2) goto L651
+    597  l2.beginFill(0, 0)
+    641  l2.drawRect(((l3.x + (l3.width / 2)) - 32), ((l3.y + (l3.height / 2)) - 32), 64, 64)
+    647  l2.endFill()
+    651  L651:
+    652  dmMmHook()
+    657  dmMmShow()
+    664  dmMmState(0)
+    668  return
+
+== minimap_fla.MainTimeline::dmMmGrow   (13 statements, 1 layout)
+      4  l1 = null
+      8  l2 = null
+     12  l3 = null
+     17  l1 = 0
+     24  l2 = numChildren
+     26  goto L63
+     30  L30:
+     39  l3 = getChildAt(l1)
+     52  l3.x = (l3.x + 360)
+     61  l1 = (l1 + 1)
+     63  L63:
+     68  if ((l1 < l2)) goto L30
+     72  return
+
+========== statusConsole_p.swf : SUMMARY ==========
+statusConsole_p.swf          stage 1920x1080 layout="fixed"
+    registerAnchorId   "statusConsole"  <- statusConsole_fla.MainTimeline::dmInitOrig
+    setAnchor          "bottom", "screen", "bottom"  <- statusConsole_fla.MainTimeline::dmInitOrig
+
+========== statusConsole_p.swf : BYTECODE ==========
+statusConsole_p.swf: stage 1920x1080, 60 fps, 1 frames, SWF 12, document class statusConsole_fla.MainTimeline
+
+== statusConsole_fla.MainTimeline::dmInitOrig   (37 statements, 6 layout)
+      5  oldTurnNotification = -1
+     12  console_mc.mouseEnabled = false
+     19  console_mc.mouseChildren = false
+     31  ExternalInterface.call("registerAnchorId", "statusConsole")
+     50  ExternalInterface.call("setAnchor", "bottom", "screen", "bottom")
+     62  console_mc.setLeftArmourBar(0, "", false)
+     74  console_mc.setRightArmourBar(0, "", false)
+     86  console_mc.ap_mc.setMaxAp(0)
+    104  console_mc.y = (console_mc.y - bottomBarHeight)
+    121  fightButtons_mc.y = (fightButtons_mc.y - bottomBarHeight)
+    140  turnNotice_mc.y = (turnNotice_mc.y - bottomBarHeight)
+    159  toGM_mc.y = (toGM_mc.y - bottomBarHeight)
+    170  toGM_mc.init(backToGM)
+    182  toGM_mc.onOverFunc = onIcoOver
+    193  toGM_mc.onOutFunc = onIcoOut
+    204  toGM_mc.onDownFunc = onIcoDown
+    210  l1 = uint(0)
+    211  goto L227
+    215  L215:
+    219  setBtnVisible(l1, false)
+    226  l1 = uint((l1 + 1))
+    227  L227:
+    235  if (l1 < btn_array.length) goto L215
+    252  fightButtons_mc.duoBtns_mc.waitBtn_mc.disabled_mc.visible = true
+    290  l2 = textEffect.createStrokeFilter(0, 1.2, 0.8, 1, 4)
+    291  console_mc.hbTxt_mc.filters = l2
+    298  l2 = l2
+    299  console_mc.mabTxt_mc.filters = l2
+    305  console_mc.abTxt_mc.filters = l2
+    333  fightButtons_mc.endBtn_mc.text_txt.filters = textEffect.createStrokeFilter(0, 2, 1, 2, 5)
+    343  console_mc.hbTxt_mc.visible = false
+    353  console_mc.abTxt_mc.visible = false
+    363  console_mc.mabTxt_mc.visible = false
+    371  turnNotice_mc.visible = false
+    384  console_mc.rightArmourBarHolder_mc.onComplete = executeCachedHealth
+    397  console_mc.leftArmourBarHolder_mc.onComplete = executeCachedHealth
+    400  return
+
+== statusConsole_fla.MainTimeline::onEventUp   (22 statements, 0 layout)
+      3  l2 = false
+      4  goto L58
+      8  L8:
+     30  if (!(fightButtons_mc.endBtn_mc.visible && !overrideEndTurn)) goto L49
+     43  btn_array[0].onUp()
+     48  l2 = true
+     49  L49:
+     49  goto L106
+     53  L53:
+     54  goto L106
+     58  L58:
+     66  l3 = events[arg1]
+     71  if ("IE UIEndTurn" !== l3) goto L81
+     77  goto L93
+     81  L81:
+     81  goto L91
+     87  goto L93
+     91  L91:
+     93  L93:
+     95  switch ((0 ?: 1)) default L53, cases L8 L53
+    106  L106:
+    107  return l2
+
+== statusConsole_fla.MainTimeline::onEventDown   (1 statements, 0 layout)
+      2  return
+
+== statusConsole_fla.MainTimeline::onEventInit   (20 statements, 4 layout)
+      4  l1 = null
+      7  dmInitOrig()
+     15  l1 = console_mc
+     19  if (!l1) goto L36
+     33  l1.y = (l1.y + -33)
+     36  L36:
+     40  l1 = fightButtons_mc
+     44  if (!l1) goto L61
+     58  l1.y = (l1.y + -33)
+     61  L61:
+     66  l1 = turnNotice_mc
+     70  if (!l1) goto L87
+     84  l1.y = (l1.y + -33)
+     87  L87:
+     92  l1 = toGM_mc
+     96  if (!l1) goto L113
+    110  l1.y = (l1.y + -33)
+    113  L113:
+    114  dmScLay()
+    118  return
+
+== statusConsole_fla.MainTimeline::dmFit   (19 statements, 0 layout)
+      4  l3 = null
+      8  l4 = null
+     13  l3 = 0
+     15  goto L91
+     19  L19:
+     28  if (!(arg1.textWidth <= arg2)) goto L33
+     32  return
+     33  L33:
+     40  l4 = arg1.getTextFormat()
+     50  if (!(l4.size <= 14)) goto L55
+     54  return
+     55  L55:
+     65  l4.size = (l4.size - 1)
+     72  arg1.setTextFormat(l4)
+     80  arg1.defaultTextFormat = l4
+     89  l3 = (l3 + 1)
+     91  L91:
+     96  if ((l3 < 12)) goto L19
+    100  return
+
+== statusConsole_fla.MainTimeline::dmScLay   (69 statements, 4 layout)
+      4  l1 = null
+      8  l2 = null
+     12  l3 = null
+     16  l4 = null
+     20  l5 = null
+     24  l6 = null
+     28  l7 = null
+     31  dmScBars()
+     41  l1 = console_mc.ap_mc
+     45  if (!l1) goto L56
+     53  l1.y = -86
+     56  L56:
+     61  l2 = turnNotice_mc
+     65  if (!l2) goto L77
+     74  l2.y = 870
+     77  L77:
+     86  l3 = getChildByName("dmWait_mc")
+     90  if (!l3) goto L122
+    104  l4 = l3.getChildByName("txt")
+    108  if (!l4) goto L122
+    118  dmFit(l4, 176)
+    122  L122:
+    131  l3 = getChildByName("dmFlee_mc")
+    135  if (!l3) goto L167
+    149  l4 = l3.getChildByName("txt")
+    153  if (!l4) goto L167
+    163  dmFit(l4, 176)
+    167  L167:
+    171  l4 = fightButtons_mc
+    175  if (l4) goto L180
+    179  return
+    180  L180:
+    186  l5 = l4.endBtn_mc
+    190  if (!l5) goto L248
+    199  l5.x = 312
+    206  l5.y = -115
+    215  l7 = l5.graphics
+    223  l7.beginFill(0, 0)
+    238  l7.drawRect(-8, -15, 220, 97)
+    244  l7.endFill()
+    248  L248:
+    254  l6 = l4.duoBtns_mc
+    258  if (!l6) goto L281
+    266  l6.alpha = 0
+    272  l6.mouseEnabled = false
+    278  l6.mouseChildren = false
+    281  L281:
+    290  l3 = getChildByName("dmWait_mc")
+    294  if (!l3) goto L363
+    302  l3.dmCode = 1
+    308  l3.mouseChildren = false
+    317  l7 = l3.graphics
+    325  l7.beginFill(0, 0)
+    340  l7.drawRect(-8, -15, 208, 97)
+    346  l7.endFill()
+    359  l3.addEventListener("mouseDown", dmBDown)
+    363  L363:
+    372  l3 = getChildByName("dmFlee_mc")
+    376  if (!l3) goto L445
+    384  l3.dmCode = 2
+    390  l3.mouseChildren = false
+    399  l7 = l3.graphics
+    407  l7.beginFill(0, 0)
+    422  l7.drawRect(-8, -15, 208, 97)
+    428  l7.endFill()
+    441  l3.addEventListener("mouseDown", dmBDown)
+    445  L445:
+    446  dmScVis()
+    450  return
+
+========== tooltip_p.swf : SUMMARY ==========
+tooltip_p.swf                stage 1920x1080 layout="fixed"
+    registerAnchorId   "tooltip"  <- tooltip_fla.MainTimeline::onEventInit
+    keepUIinScreen     true  <- tooltip_fla.MainTimeline::addTooltip
+    keepUIinScreen     false  <- tooltip_fla.MainTimeline::addTooltip
+    setAnchor          "topleft", "mouse", "bottomright"  <- tooltip_fla.MainTimeline::addTooltip
+    setAnchor          "topright", "mouse", "bottomleft"  <- tooltip_fla.MainTimeline::addTooltip
+    setAnchor          "bottomleft", "mouse", "bottomleft"  <- tooltip_fla.MainTimeline::addTooltip
+    setAnchor          "bottomright", "mouse", "bottomleft"  <- tooltip_fla.MainTimeline::addTooltip
+    clearAnchor          <- tooltip_fla.MainTimeline::removeTooltip
+
+========== tooltip_p.swf : BYTECODE ==========
+tooltip_p.swf: stage 1920x1080, 60 fps, 1 frames, SWF 12, document class tooltip_fla.MainTimeline
+
+== tooltip_fla.MainTimeline::onEventInit   (3 statements, 1 layout)
+      5  cachedStickToMouse = 0
+     16  ExternalInterface.call("registerAnchorId", "tooltip")
+     20  return
+
+== tooltip_fla.MainTimeline::onEventResize   (1 statements, 0 layout)
+      2  return
+
+== tooltip_fla.MainTimeline::setAnchor   (21 statements, 0 layout)
+      5  l3 = 0
+     10  l4 = int(0)
+     14  l3 = Number(arg1)
+     20  if (l3 !>= 1000000) goto L127
+     28  if (l3 !< 4000000) goto L127
+     38  l4 = int((l3 / 1000000))
+     49  l3 = Number((l3 - (l4 * 1000000)))
+     55  if (l4 != 1) goto L73
+     66  dmTipF = (l3 / 1000)
+     69  goto L105
+     73  L73:
+     77  if (l4 != 2) goto L91
+     84  dmTipMaxH = l3
+     87  goto L105
+     91  L91:
+     95  if (l4 != 3) goto L127
+    102  dmTipMaxW = l3
+    105  L105:
+    123  ExternalInterface.call("dmTipSet", dmTipF, dmTipMaxH, dmTipMaxW)
+    127  L127:
+    127  return
