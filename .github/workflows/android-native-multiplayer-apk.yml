@@ -94,9 +94,9 @@ jobs:
           test -s "$apk"
           echo "APK built: $apk"
           ls -lh "$apk"
-          apksigner verify --verbose --print-certs "$apk"
-          aapt dump badging "$apk" | grep -E "^(package:|sdkVersion:|native-code:)"
-          aapt dump badging "$apk" | grep -F "name='dev.nxnative.android.diablo'"
+          "$ANDROID_SDK_ROOT/build-tools/36.0.0/apksigner" verify --verbose --print-certs "$apk"
+          "$ANDROID_SDK_ROOT/build-tools/36.0.0/aapt" dump badging "$apk" | grep -E "^(package:|sdkVersion:|native-code:)"
+          "$ANDROID_SDK_ROOT/build-tools/36.0.0/aapt" dump badging "$apk" | grep -F "name='dev.nxnative.android.diablo'"
           unzip -t "$apk" >/dev/null
           unzip -l "$apk" | grep -E 'libnximport|libnxhost.so|libnxlaunch.so|libnxpack.so|python.zip|tools.zip|01001B300B9BE000'
           unzip -p "$apk" assets/pack/tools.zip > "$RUNNER_TEMP/tools.zip"
