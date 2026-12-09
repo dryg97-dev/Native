@@ -1,6 +1,7 @@
 name: Android multiplayer test APK
 
 on:
+  workflow_dispatch:
   push:
     branches: [fix-diablo-multiplayer]
   pull_request:
