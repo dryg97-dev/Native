@@ -1,0 +1,43 @@
+name: Android multiplayer test APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [fix-diablo-multiplayer]
+  pull_request:
+    branches: [main]
+    paths:
+      - 'android/**'
+      - 'dm/**'
+      - 'peanuts/**'
+      - '.github/workflows/android-multiplayer-apk.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-java@dded0888837ed1f317902acf8a20df0ad188d165 # v4.2.2
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - name: Install Android SDK and NDK
+        run: |
+          yes | sdkmanager --licenses >/dev/null
+          sdkmanager "platforms;android-36" "build-tools;36.0.0" "ndk;28.2.13676358" "cmake;3.22.1"
+      - name: Build debug APK for Diablo III
+        working-directory: android/app
+        run: |
+          chmod +x ./gradlew
+          ./gradlew --no-daemon -PnxApp=fix -PnxLabel="Peanuts Native Multiplayer Test" -PnxGames=01001B300B9BE000 -PnxGenericHost=true -PnxPackEngine=fake assembleDebug
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: peanuts-native-diablo-multiplayer-debug
+          path: android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 7
