@@ -71,19 +71,18 @@ jobs:
           echo "Native pack stage verified:"
           ls -lh "$stage/lib"
 
-      - name: Build Diablo III test APK with native pack engine
+      - name: Build full Peanuts Native test APK with Diablo III enabled
         working-directory: android/app
         run: |
           ./gradlew --no-daemon \
             -PnxApp=peanuts \
             -PnxLabel="Peanuts Native Diablo III Multiplayer" \
-            -PnxGames=01001B300B9BE000 \
             -PnxGenericHost=true \
             -PnxPackEngine=native \
             -PnxPackStage="$RUNNER_TEMP/nxpack/stage" \
             assembleDebug
 
-      - name: Verify APK contains the real pack engine and firmware importer
+      - name: Verify full APK, real pack engine, and firmware importer
         run: |
           set -e
           apk=$(find android/app/build/outputs/apk/debug -maxdepth 1 -name '*.apk' -print -quit)
@@ -95,6 +94,8 @@ jobs:
           grep -q 'assets/pack/python.zip' "$RUNNER_TEMP/apk-contents.txt"
           grep -q 'assets/pack/tools.zip' "$RUNNER_TEMP/apk-contents.txt"
           grep -q 'dev/peanuts/importer/Native.class' "$RUNNER_TEMP/apk-contents.txt"
+          grep -q 'lib/arm64-v8a/libnxhost.so' "$RUNNER_TEMP/apk-contents.txt"
+          grep -q 'lib/arm64-v8a/libnxlaunch.so' "$RUNNER_TEMP/apk-contents.txt"
           echo "Verified APK: $apk"
           ls -lh "$apk"
 
