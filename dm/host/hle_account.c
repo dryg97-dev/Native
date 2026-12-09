@@ -108,10 +108,10 @@ HLE_FORCE_BIG("_ZN2nn7account16ShowUserSelectorEPNS0_3UidERKNS0_21UserSelectionS
         if (offered[k]) { nof++; last = k; }
     }
     if (!nof) {
-        // Diablo III asks for a second local profile with showSkipButton set. When its only user is already
-        // signed in by player 1, the console's Skip choice signs player 2 in as a guest (InvalidUid).
+        // Diablo III sets showSkipButton at 0x82 (isSkipEnabled is a different flag at 0x80).
+        // When player 1's only user is excluded, Skip signs player 2 in as a guest (InvalidUid).
         // Returning CANCELLED here makes the applet blink closed and silently rejects the join.
-        if (settings && s[0x80]) {
+        if (settings && s[0x82]) {
             *out = (Uid){{0, 0}};
             LOG("account: user selector: Skip (guest; no eligible users)");
             return RES_OK;
