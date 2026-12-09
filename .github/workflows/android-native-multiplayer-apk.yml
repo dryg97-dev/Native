@@ -76,8 +76,12 @@ jobs:
         run: |
           ./gradlew --no-daemon \
             -PnxApp=peanuts \
-            -PnxLabel="Peanuts Native Diablo III Multiplayer" \
+            -PnxAppId=diablo \
+            -PnxGames=01001B300B9BE000 \
+            -PnxLabel="Peanuts Native Diablo III Test" \
             -PnxGenericHost=true \
+            -PnxKits=bundled \
+            -PnxModKits=false \
             -PnxPackEngine=native \
             -PnxPackStage="$RUNNER_TEMP/nxpack/stage" \
             assembleDebug
@@ -90,7 +94,19 @@ jobs:
           test -s "$apk"
           echo "APK built: $apk"
           ls -lh "$apk"
-          unzip -l "$apk" | grep -E 'libnximport|Native.class|libnxhost|libnxlaunch|libnxpack|python.zip|tools.zip' || true
+          apksigner verify --verbose --print-certs "$apk"
+          aapt dump badging "$apk" | grep -E "^(package:|sdkVersion:|native-code:)"
+          aapt dump badging "$apk" | grep -F "name='dev.nxnative.android.diablo'"
+          unzip -t "$apk" >/dev/null
+          unzip -l "$apk" | grep -E 'libnximport|libnxhost.so|libnxlaunch.so|libnxpack.so|python.zip|tools.zip|01001B300B9BE000'
+          unzip -p "$apk" assets/pack/tools.zip > "$RUNNER_TEMP/tools.zip"
+          unzip -t "$RUNNER_TEMP/tools.zip" >/dev/null
+          unzip -l "$RUNNER_TEMP/tools.zip" | grep -F 'dm/games/01001B300B9BE000/game.tsv'
+          if unzip -l "$RUNNER_TEMP/tools.zip" | grep -q 'dm/games/01007EF00011E000/game.tsv'; then
+            echo "Unexpected second game profile in the Diablo-only APK"
+            exit 1
+          fi
+          echo "Verified: separate package dev.nxnative.android.diablo; Diablo III profile only; native importer and pack engine included."
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
