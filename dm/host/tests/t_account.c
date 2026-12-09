@@ -28,7 +28,7 @@ int main(void) {
     // The selector must succeed with InvalidUid so GamerProfile signs player 2 in as a guest.
     uint8_t selection[0x88] = {0};
     memcpy(selection, &k_uid, sizeof k_uid);  // the sole user is already signed in
-    selection[0x80] = 1;                      // showSkipButton
+    selection[0x82] = 1;                      // showSkipButton (0x80 is isSkipEnabled)
     out = (Uid){{1, 1}};
     assert(h_acc_ShowSel(&out, selection) == RES_OK);
     assert(out.v[0] == 0 && out.v[1] == 0);
